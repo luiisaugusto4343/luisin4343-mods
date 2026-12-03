@@ -82,6 +82,7 @@ h1{font-family:var(--head);font-size:clamp(40px,5.6vw,70px);line-height:1;letter
 .lchip.fabric,.ld.fabric{color:var(--fabric);border-color:rgba(219,182,138,.35);background:rgba(219,182,138,.08)}
 .lchip.forge,.ld.forge{color:var(--forge);border-color:rgba(122,162,255,.35);background:rgba(122,162,255,.08)}
 .lchip.neoforge,.ld.neoforge{color:var(--neoforge);border-color:rgba(255,138,76,.35);background:rgba(255,138,76,.08)}
+.lchip.bedrock,.ld.bedrock{color:#6fd35b;border-color:rgba(111,211,91,.35);background:rgba(111,211,91,.08)}
 .lchip.mc{color:var(--muted);border-color:var(--line-2);background:rgba(0,0,0,.25)}
 .stage{position:relative;perspective:1600px}
 .frame{position:relative;border-radius:22px;padding:10px;background:linear-gradient(160deg,#1a2030,#0a0d16);border:1px solid var(--line-2);transform:rotateY(-9deg) rotateX(4deg);box-shadow:0 50px 100px -30px rgba(0,0,0,.9),0 0 90px -20px var(--acc);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
@@ -145,7 +146,12 @@ h2{font-family:var(--head);font-size:clamp(30px,4.2vw,46px);line-height:1.05;let
 .dtop small{display:block;font:11px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
 .dtop strong{font-family:var(--head);font-size:34px;letter-spacing:-.03em;line-height:1.1}
 .badge{font:600 10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#04120a;background:var(--g);padding:5px 10px;border-radius:99px;box-shadow:0 0 20px rgba(74,222,128,.5)}
-.badge.beta{background:var(--a);box-shadow:none;margin-left:6px}
+#stBadges{display:inline-flex;gap:6px;margin-left:8px;vertical-align:middle}
+.badge.beta{background:var(--a);box-shadow:0 0 18px rgba(251,191,36,.45)}
+.badge.alpha{background:#f472b6;box-shadow:0 0 18px rgba(244,114,182,.45)}
+.badge.soon{background:var(--v);box-shadow:0 0 18px rgba(167,139,250,.45)}
+.badge.new{background:#fff;color:#05070d}
+.soonmsg{padding:28px;border-radius:var(--r);background:rgba(167,139,250,.08);border:1px solid rgba(167,139,250,.35);font-size:17px;text-align:center}
 .dfile{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:rgba(0,0,0,.3);border:1px solid var(--line);font:12px var(--mono);color:#cfe9ff;min-width:0}
 .dfile svg{width:16px;height:16px;color:var(--c);flex:none}
 .dfile span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -227,7 +233,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <header class="hero" id="top">
   <div class="wrap">
     <div>
-      <span class="chip"><b>v0.9.1</b><span class="live"></span><span data-t="tag">20 dimensões de sonho</span></span>
+      <span class="chip"><b>v0.9.1</b><span class="live"></span><span data-t="tag">20 dimensões de sonho</span></span><span id="stBadges"></span>
       <span class="kicker">Entresonho</span>
       <h1 data-t="h" data-html>Durma. Sonhe.<br><span class='gtext'>Não olhe para trás.</span></h1>
       <p class="lead" data-t="lead">Deite na cama e acorde em uma de vinte dimensões oníricas, cada uma com sua própria atmosfera, mistérios e um criador desconhecido. Junte os fragmentos e descubra o que existe entre o sono e o despertar.</p>
@@ -337,6 +343,24 @@ function pickLoader(l){
   document.querySelectorAll('.lpanel,.ipanel').forEach(p=>p.classList.toggle('on',p.dataset.l===l));
 }
 document.querySelectorAll('.ltab,.itab').forEach(b=>b.onclick=()=>pickLoader(b.dataset.l));
+// status do mod, definido no painel /admin
+(function(){
+  const API=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?'http://localhost:8888/api/':'https://cooplocal.netlify.app/api/';
+  const ID='entresonho';
+  const W={pt:{beta:'Beta',alpha:'Alpha',soon:'Em breve',isNew:'Novo',soonMsg:'Este mod ainda não foi lançado. Volte em breve!'},en:{beta:'Beta',alpha:'Alpha',soon:'Coming soon',isNew:'New',soonMsg:'This mod has not been released yet. Check back soon!'},es:{beta:'Beta',alpha:'Alpha',soon:'Próximamente',isNew:'Nuevo',soonMsg:'Este mod todavía no se ha lanzado. ¡Vuelve pronto!'}};
+  let c=null;
+  function paint(){
+    if(!c)return;const l=W[(document.documentElement.lang||'pt').slice(0,2)]||W.pt;
+    const b=[c.isNew?`<span class="badge new">${l.isNew}</span>`:'',['beta','alpha','soon'].includes(c.status)?`<span class="badge ${c.status}">${l[c.status]}</span>`:''].join('');
+    document.getElementById('stBadges').innerHTML=b;
+    const soon=c.status==='soon';
+    document.querySelectorAll('.lpanel,#ltabs').forEach(e=>e.style.display=soon?'none':'');
+    let m=document.getElementById('soonMsg');
+    if(soon){if(!m){m=document.createElement('div');m.id='soonMsg';m.className='soonmsg';document.getElementById('ltabs').after(m)}m.textContent='⏳ '+l.soonMsg}else if(m)m.remove();
+  }
+  fetch(API+'config?site=luisin',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{c=j&&j.projects&&j.projects[ID]||{status:'stable'};paint()}).catch(()=>{});
+  new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+})();
 </script>
 </body>
 </html>

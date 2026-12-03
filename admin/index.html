@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark">
+<title>Admin — Luisin4343</title>
+<link rel="icon" href="../img/luisin.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#05070d;--glass:rgba(255,255,255,.035);--glass-2:rgba(255,255,255,.06);--line:rgba(255,255,255,.08);--line-2:rgba(255,255,255,.14);--text:#e8edf7;--muted:#8b95ad;--dim:#5b6480;--g:#4ade80;--c:#22d3ee;--v:#a78bfa;--a:#fbbf24;--p:#f472b6;--red:#fb7185;--r:16px;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace;--head:"Space Grotesk",Inter,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(600px 400px at 10% -10%,rgba(74,222,128,.14),transparent 70%),radial-gradient(600px 400px at 100% 0%,rgba(34,211,238,.12),transparent 70%)}
+a{color:inherit;text-decoration:none}
+button,input,select{font-family:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:14px;border:0;cursor:pointer;border-radius:10px;padding:10px 16px;transition:.2s;white-space:nowrap}
+.btn svg{width:16px;height:16px}
+.btn-primary{color:#04120a;background:linear-gradient(100deg,#4ade80,#22d3ee);box-shadow:0 8px 30px -10px rgba(34,211,238,.6)}
+.btn-primary:hover{transform:translateY(-1px)}
+.btn-primary[disabled]{opacity:.45;pointer-events:none;box-shadow:none}
+.btn-ghost{color:var(--text);background:var(--glass-2);border:1px solid var(--line-2)}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+.btn-danger{color:var(--red);background:rgba(251,113,133,.08);border:1px solid rgba(251,113,133,.35)}
+
+/* LOGIN */
+.login{min-height:100vh;display:grid;place-items:center;padding:20px}
+.lbox{width:100%;max-width:400px;padding:34px 28px;border-radius:22px;background:#0a0e18;border:1px solid var(--line-2);text-align:center;box-shadow:0 40px 100px -30px rgba(0,0,0,.9),0 0 80px -30px rgba(34,211,238,.4)}
+.lbox img{width:72px;height:72px;border-radius:20px;object-fit:cover;border:2px solid var(--line-2);margin-bottom:14px}
+.lbox h1{font-family:var(--head);font-size:26px;margin-bottom:4px}
+.lbox p{color:var(--muted);font-size:14px;margin-bottom:22px}
+.lbox input{width:100%;font:15px var(--mono);color:var(--text);background:rgba(0,0,0,.35);border:1px solid var(--line-2);border-radius:10px;padding:12px 14px;outline:none;margin-bottom:12px}
+.lbox input:focus{border-color:var(--c);box-shadow:0 0 0 3px rgba(34,211,238,.15)}
+.lbox .btn{width:100%;padding:12px}
+.err{color:var(--red);font-size:13px;min-height:1.3em;margin-top:10px}
+
+/* APP */
+header.top{position:sticky;top:0;z-index:20;background:rgba(5,7,13,.8);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:14px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font:700 17px var(--head)}
+.brand img{width:32px;height:32px;border-radius:9px;object-fit:cover}
+.brand small{font:600 10.5px var(--mono);color:#04120a;background:var(--a);padding:2px 7px;border-radius:99px;letter-spacing:.05em}
+.tabs{display:flex;gap:4px;padding:4px;border-radius:12px;background:rgba(0,0,0,.35);border:1px solid var(--line);margin-left:auto}
+.tabs button{background:none;border:0;color:var(--muted);font-weight:600;font-size:14px;padding:7px 14px;border-radius:9px;cursor:pointer}
+.tabs button.on{color:var(--text);background:var(--glass-2);box-shadow:inset 0 0 0 1px var(--line-2)}
+main{padding:28px 0 120px}
+h2{font-family:var(--head);font-size:28px;letter-spacing:-.02em;margin-bottom:4px}
+.sub{color:var(--muted);font-size:14.5px;margin-bottom:22px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:28px}
+.kpi{padding:18px 20px;border-radius:var(--r);background:var(--glass);border:1px solid var(--line)}
+.kpi strong{display:block;font:700 28px var(--head);line-height:1.1}
+.kpi span{font-size:12.5px;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:12.5px;color:var(--muted);margin-bottom:16px}
+.legend span{display:flex;align-items:center;gap:6px}
+
+.mods{display:grid;gap:10px}
+.mod{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:18px;padding:14px 16px;border-radius:var(--r);background:var(--glass);border:1px solid var(--line);transition:border-color .2s}
+.mod.dirty{border-color:rgba(251,191,36,.5)}
+.mod.hid{opacity:.55}
+.thumb{width:54px;height:54px;border-radius:12px;object-fit:cover;image-rendering:pixelated;background:#0a0e18;display:grid;place-items:center;overflow:hidden}
+.thumb svg{width:70%;height:70%}
+.mname b{display:block;font-size:16px}
+.mname small{font:12px var(--mono);color:var(--dim)}
+.mname a{font-size:12.5px;color:var(--c)}
+.seg{display:flex;gap:3px;padding:3px;border-radius:10px;background:rgba(0,0,0,.35);border:1px solid var(--line)}
+.seg button{border:0;background:none;color:var(--muted);font:600 12.5px Inter,sans-serif;padding:7px 10px;border-radius:7px;cursor:pointer;white-space:nowrap}
+.seg button:hover{color:var(--text)}
+.seg button.on[data-s=stable]{background:rgba(74,222,128,.16);color:var(--g);box-shadow:inset 0 0 0 1px rgba(74,222,128,.4)}
+.seg button.on[data-s=beta]{background:rgba(251,191,36,.16);color:var(--a);box-shadow:inset 0 0 0 1px rgba(251,191,36,.45)}
+.seg button.on[data-s=alpha]{background:rgba(244,114,182,.16);color:var(--p);box-shadow:inset 0 0 0 1px rgba(244,114,182,.45)}
+.seg button.on[data-s=soon]{background:rgba(167,139,250,.16);color:var(--v);box-shadow:inset 0 0 0 1px rgba(167,139,250,.45)}
+.seg button.on[data-s=hidden]{background:rgba(139,149,173,.16);color:var(--text);box-shadow:inset 0 0 0 1px var(--line-2)}
+.toggles{display:flex;gap:8px}
+.tg{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);cursor:pointer;padding:6px 10px;border-radius:9px;border:1px solid var(--line);background:rgba(0,0,0,.25);user-select:none}
+.tg input{appearance:none;width:30px;height:18px;border-radius:99px;background:rgba(255,255,255,.15);position:relative;cursor:pointer;transition:.2s;flex:none}
+.tg input::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:.2s}
+.tg input:checked{background:var(--g)}
+.tg input:checked::after{left:14px}
+
+.savebar{position:fixed;left:50%;bottom:20px;transform:translate(-50%,140%);display:flex;align-items:center;gap:14px;padding:12px 14px 12px 20px;border-radius:16px;background:rgba(10,14,24,.92);backdrop-filter:blur(14px);border:1px solid rgba(251,191,36,.45);box-shadow:0 20px 60px -20px rgba(0,0,0,.9);transition:transform .35s cubic-bezier(.2,.9,.3,1.2);z-index:30;max-width:calc(100% - 32px)}
+.savebar.show{transform:translate(-50%,0)}
+.savebar span{font-size:14px}
+.toast{position:fixed;right:20px;top:80px;padding:12px 16px;border-radius:12px;background:#0a0e18;border:1px solid rgba(74,222,128,.5);color:var(--g);font-size:14px;z-index:40;opacity:0;transform:translateY(-10px);transition:.3s;pointer-events:none}
+.toast.show{opacity:1;transform:none}
+.toast.bad{border-color:rgba(251,113,133,.5);color:var(--red)}
+
+/* COMENTÁRIOS */
+.ctools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
+.ctools select{font:14px Inter,sans-serif;color:var(--text);background:rgba(0,0,0,.35);border:1px solid var(--line-2);border-radius:10px;padding:9px 12px;outline:none}
+.ctools select option{background:#0a0e18}
+.clist{display:grid;gap:10px}
+.cm{display:flex;gap:14px;padding:16px;border-radius:var(--r);background:var(--glass);border:1px solid var(--line)}
+.av{flex:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font:700 16px var(--head);color:#05070d}
+.cb{flex:1;min-width:0}
+.ct{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-bottom:4px;font-size:13px;color:var(--muted)}
+.ct b{color:var(--text);font-size:14.5px}
+.ct .st{color:var(--a)}
+.ct .chip{font:600 11px var(--mono);color:var(--c);padding:1px 7px;border-radius:6px;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.25)}
+.cx{color:#c9d2e3;font-size:14.5px;white-space:pre-wrap;overflow-wrap:anywhere}
+.empty{padding:40px;text-align:center;color:var(--muted);border-radius:var(--r);background:var(--glass);border:1px solid var(--line)}
+[hidden]{display:none!important}
+
+@media (max-width:900px){
+  .mod{grid-template-columns:auto 1fr;gap:12px}
+  .seg,.toggles{grid-column:1/-1}
+  .seg{overflow-x:auto}
+  .kpis{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  header.top .wrap{height:auto;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+  .tabs{margin-left:0;width:100%}.tabs button{flex:1}
+  .seg button{padding:7px 8px;font-size:12px}
+  .savebar{flex-direction:column;align-items:stretch;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<section class="login" id="login">
+  <form class="lbox" id="loginForm">
+    <img src="../img/luisin.jpg" alt="">
+    <h1>Painel do Luisin4343</h1>
+    <p>Digite sua chave de moderador para entrar.</p>
+    <input id="key" type="password" autocomplete="current-password" placeholder="Chave de moderador" required>
+    <button class="btn btn-primary" type="submit">Entrar</button>
+    <div class="err" id="loginErr" role="alert"></div>
+  </form>
+</section>
+
+<div id="app" hidden>
+  <header class="top"><div class="wrap">
+    <a class="brand" href="../" target="_blank" rel="noopener"><img src="../img/luisin.jpg" alt="">Luisin4343 <small>ADMIN</small></a>
+    <div class="tabs"><button class="on" data-tab="mods">Mods</button><button data-tab="coments">Comentários</button></div>
+    <button class="btn btn-ghost" id="logout" title="Sair">Sair</button>
+  </div></header>
+
+  <main class="wrap">
+    <div class="kpis">
+      <div class="kpi"><strong id="kUp">–</strong><span>👍 likes</span></div>
+      <div class="kpi"><strong id="kDown">–</strong><span>👎 dislikes</span></div>
+      <div class="kpi"><strong id="kCm">–</strong><span>comentários no portfólio</span></div>
+      <div class="kpi"><strong id="kVis">–</strong><span>mods visíveis no site</span></div>
+    </div>
+
+    <section id="tab-mods">
+      <h2>Status dos mods</h2>
+      <p class="sub">Escolha o status de cada mod. O selo aparece no card do portfólio e na página do mod. As mudanças valem pro GitHub e pro Netlify ao mesmo tempo.</p>
+      <div class="legend">
+        <span>🟢 <b>Estável</b>: sem selo</span>
+        <span>🟡 <b>Beta</b>: selo amarelo</span>
+        <span>🩷 <b>Alpha</b>: selo rosa</span>
+        <span>🟣 <b>Em breve</b>: aparece sem download</span>
+        <span>⚫ <b>Escondido</b>: some do portfólio</span>
+        <span>⭐ <b>Destaque</b>: card grande</span>
+        <span>🆕 <b>Novo</b>: selo "Novo"</span>
+      </div>
+      <div class="mods" id="mods"></div>
+    </section>
+
+    <section id="tab-coments" hidden>
+      <h2>Comentários</h2>
+      <p class="sub">Apague comentários ofensivos ou de spam. Não dá pra desfazer.</p>
+      <div class="ctools">
+        <select id="csite"><option value="luisin">Portfólio Luisin4343</option><option value="coop">Site do Co-op Local</option></select>
+        <button class="btn btn-ghost" id="creload">Atualizar</button>
+      </div>
+      <div class="clist" id="clist"></div>
+    </section>
+  </main>
+
+  <div class="savebar" id="savebar"><span id="saveTxt">Você tem alterações não salvas.</span><div style="display:flex;gap:8px"><button class="btn btn-ghost" id="undo">Desfazer</button><button class="btn btn-primary" id="save">Salvar alterações</button></div></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const API=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?'http://localhost:8888/api/':'https://cooplocal.netlify.app/api/';
+const VILLAGER='<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="3" y="1" width="10" height="11" fill="#b98a6a"/><rect x="3" y="1" width="10" height="2" fill="#5a3a22"/><rect x="4" y="6" width="3" height="1" fill="#fff"/><rect x="9" y="6" width="3" height="1" fill="#fff"/><rect x="7" y="6" width="2" height="5" fill="#9a6d50"/><rect x="2" y="12" width="12" height="4" fill="#4b8a3c"/></svg>';
+const SWORD='<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><g fill="#8ff3ff"><rect x="12" y="1" width="3" height="1"/><rect x="11" y="2" width="3" height="1"/><rect x="10" y="3" width="3" height="1"/><rect x="9" y="4" width="3" height="1"/><rect x="8" y="5" width="3" height="1"/><rect x="7" y="6" width="3" height="1"/><rect x="6" y="7" width="3" height="1"/></g><rect x="3" y="8" width="5" height="1" fill="#6b4a26"/><rect x="5" y="9" width="1" height="3" fill="#6b4a26"/><rect x="2" y="12" width="3" height="3" fill="#4a3018"/></svg>';
+const COOP='<svg viewBox="0 0 40 40"><rect x="2" y="2" width="17" height="17" rx="4" fill="#4ade80"/><rect x="21" y="2" width="17" height="17" rx="4" fill="#22d3ee"/><rect x="2" y="21" width="17" height="17" rx="4" fill="#fbbf24"/><rect x="21" y="21" width="17" height="17" rx="4" fill="#f472b6"/></svg>';
+const MODS=[
+  {id:'coop-local',name:'Co-op Local',ver:'1.9.4',svg:COOP,link:'https://cooplocal.netlify.app'},
+  {id:'entresonho',name:'Entresonho',ver:'0.9.1',img:'entresonho.webp'},
+  {id:'novos-minerios',name:'Novos Minérios',ver:'1.1.1',img:'novosminerios.webp'},
+  {id:'someone-is-watching',name:'Someone Is Watching',ver:'1.0.1',img:'someone.png'},
+  {id:'pvp-training',name:'PvP Training',ver:'3.4.2',svg:SWORD},
+  {id:'bounty-hunter',name:'Bounty Hunter',ver:'1.1.0',img:'bounty.png'},
+  {id:'more-pickaxes',name:'More Pickaxes',ver:'1.0.0',img:'morepickaxes.webp'},
+  {id:'pode-quebrar',name:'Pode Quebrar?',ver:'1.0.4',img:'podequebrar.png'},
+  {id:'villagers-customized',name:'Villagers Customized',ver:'1.0.0',svg:VILLAGER},
+  {id:'capivaracraft',name:'CapivaraCraft',ver:'1.0.0-beta.13',img:'capivaracraft.png'}
+];
+const STATUS=[['stable','Estável'],['beta','Beta'],['alpha','Alpha'],['soon','Em breve'],['hidden','Escondido']];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let KEY=null,saved=null,draft=null;
+try{KEY=localStorage.getItem('luisin-admin')}catch(e){}
+
+function toast(t,bad){const el=$('toast');el.textContent=t;el.className='toast show'+(bad?' bad':'');clearTimeout(el._t);el._t=setTimeout(()=>el.className='toast',2600)}
+async function api(path,opt={}){
+  const r=await fetch(API+path,{...opt,headers:{'content-type':'application/json',...(KEY?{'x-admin-key':KEY}:{}),...(opt.headers||{})}});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok)throw Object.assign(new Error(j.error||r.status),{status:r.status});
+  return j;
+}
+
+// ---- login
+async function tryLogin(k){
+  KEY=k;
+  try{await api('config?site=luisin&check=1',{method:'POST'});try{localStorage.setItem('luisin-admin',k)}catch(e){}return true}
+  catch(e){KEY=null;return e.status===403?'wrong':'net'}
+}
+$('loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();$('loginErr').textContent='';
+  const r=await tryLogin($('key').value.trim());
+  if(r===true)start();else $('loginErr').textContent=r==='wrong'?'Chave errada. Confira o arquivo da chave de moderador.':'Não foi possível conectar. Tente de novo.';
+});
+$('logout').onclick=()=>{try{localStorage.removeItem('luisin-admin')}catch(e){}location.reload()};
+
+// ---- mods
+const clone=o=>JSON.parse(JSON.stringify(o));
+const get=(c,id)=>Object.assign({status:'stable',featured:false,isNew:false},(c.projects||{})[id]||{});
+function isDirty(id){return JSON.stringify(get(draft,id))!==JSON.stringify(get(saved,id))}
+function renderMods(){
+  $('mods').innerHTML=MODS.map(m=>{
+    const c=get(draft,m.id);
+    const thumb=m.img?`<img class="thumb" src="../img/${m.img}" alt="">`:`<span class="thumb">${m.svg}</span>`;
+    const page=m.link||`../p/${m.id}/`;
+    return `<div class="mod${isDirty(m.id)?' dirty':''}${c.status==='hidden'?' hid':''}" data-id="${m.id}">
+      ${thumb}
+      <div class="mname"><b>${esc(m.name)}</b><small>v${esc(m.ver)}</small> · <a href="${page}" target="_blank" rel="noopener">ver página ↗</a></div>
+      <div class="seg">${STATUS.map(([s,l])=>`<button type="button" data-s="${s}" class="${c.status===s?'on':''}">${l}</button>`).join('')}</div>
+      <div class="toggles">
+        <label class="tg"><input type="checkbox" data-k="featured" ${c.featured?'checked':''}>⭐ Destaque</label>
+        <label class="tg"><input type="checkbox" data-k="isNew" ${c.isNew?'checked':''}>🆕 Novo</label>
+      </div></div>`}).join('');
+  const n=MODS.filter(m=>isDirty(m.id)).length;
+  $('savebar').classList.toggle('show',n>0);
+  $('saveTxt').textContent=n===1?'1 mod com alteração não salva.':`${n} mods com alterações não salvas.`;
+  $('kVis').textContent=MODS.filter(m=>get(draft,m.id).status!=='hidden').length+'/'+MODS.length;
+}
+function setField(id,k,v){draft.projects=draft.projects||{};draft.projects[id]=Object.assign(get(draft,id),{[k]:v});renderMods()}
+$('mods').addEventListener('click',e=>{const b=e.target.closest('.seg button');if(!b)return;setField(b.closest('.mod').dataset.id,'status',b.dataset.s)});
+$('mods').addEventListener('change',e=>{const i=e.target.closest('input[data-k]');if(!i)return;setField(i.closest('.mod').dataset.id,i.dataset.k,i.checked)});
+$('undo').onclick=()=>{draft=clone(saved);renderMods()};
+$('save').onclick=async()=>{
+  $('save').disabled=true;
+  try{const r=await api('config?site=luisin',{method:'PUT',body:JSON.stringify(draft)});saved=r;draft=clone(r);renderMods();toast('Salvo! O site já mostra as mudanças. ✅')}
+  catch(e){toast(e.status===403?'Sua chave não vale mais. Entre de novo.':'Não deu pra salvar. Tente de novo.',true)}
+  finally{$('save').disabled=false}
+};
+addEventListener('beforeunload',e=>{if(MODS.some(m=>draft&&isDirty(m.id))){e.preventDefault();e.returnValue=''}});
+
+// ---- comentários
+const COLORS=['#4ade80','#22d3ee','#fbbf24','#f472b6','#a78bfa','#fb923c','#34d399','#60a5fa'];
+const color=n=>{let h=0;for(const ch of n)h=(h*31+ch.codePointAt(0))>>>0;return COLORS[h%COLORS.length]};
+const MODNAME=id=>(MODS.find(m=>m.id===id)||{}).name||'';
+async function loadComments(){
+  const site=$('csite').value;$('clist').innerHTML='<div class="empty">Carregando...</div>';
+  try{
+    const {comments}=await api('comments?site='+site);
+    if(site==='luisin')$('kCm').textContent=comments.length;
+    $('clist').innerHTML=comments.length?comments.map(c=>`<div class="cm"><span class="av" style="background:${color(c.name)}">${esc([...c.name][0].toUpperCase())}</span><div class="cb"><div class="ct"><b>${esc(c.name)}</b>${c.project&&MODNAME(c.project)?`<span class="chip">${esc(MODNAME(c.project))}</span>`:''}${c.version?`<span class="chip">MC ${esc(c.version)}</span>`:''}${c.rating?`<span class="st">${'★'.repeat(c.rating)}</span>`:''}<span>${new Date(c.t).toLocaleString('pt-BR')}</span></div><div class="cx">${esc(c.text)}</div></div><button class="btn btn-danger" data-del="${esc(c.id)}">Apagar</button></div>`).join(''):'<div class="empty">Nenhum comentário aqui ainda.</div>';
+  }catch(e){$('clist').innerHTML='<div class="empty">Não foi possível carregar os comentários.</div>'}
+}
+$('clist').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-del]');if(!b||!confirm('Apagar este comentário? Não dá pra desfazer.'))return;
+  try{await api('comments?site='+$('csite').value+'&id='+encodeURIComponent(b.dataset.del),{method:'DELETE'});b.closest('.cm').remove();toast('Comentário apagado.');if($('csite').value==='luisin')$('kCm').textContent=Math.max(0,+$('kCm').textContent-1)}
+  catch(err){toast('Não deu pra apagar.',true)}
+});
+$('csite').onchange=loadComments;$('creload').onclick=loadComments;
+
+// ---- abas
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  $('tab-mods').hidden=b.dataset.tab!=='mods';$('tab-coments').hidden=b.dataset.tab!=='coments';
+  if(b.dataset.tab==='coments')loadComments();
+});
+
+// ---- início
+async function start(){
+  $('login').hidden=true;$('app').hidden=false;
+  try{saved=await api('config?site=luisin');draft=clone(saved);renderMods()}catch(e){$('mods').innerHTML='<div class="empty">Não foi possível carregar a configuração.</div>'}
+  api('votes?site=luisin').then(v=>{$('kUp').textContent=v.up;$('kDown').textContent=v.down}).catch(()=>{});
+  api('comments?site=luisin').then(c=>$('kCm').textContent=c.comments.length).catch(()=>{});
+}
+(async()=>{if(KEY){const r=await tryLogin(KEY);if(r===true)return start()}$('login').hidden=false;$('key').focus()})();
+</script>
+</body>
+</html>

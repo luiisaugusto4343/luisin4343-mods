@@ -438,5 +438,15 @@
   "size": 156551,
   "orig": "villagers_news_neoforgee-1.0.0-neoforge-26.2.jar",
   "tag": "villagers-customized-v1.0.0"
+ },
+ {
+  "p": "villagers-customized",
+  "loader": "bedrock",
+  "mc": "26.10",
+  "ver": "1.0.0",
+  "file": "villagers-customized-1.0.0-bedrock-mc26.10.mcaddon",
+  "size": 72929,
+  "tag": "villagers-customized-v1.0.0",
+  "orig": "villagers_news_bedrock-1.0.0-addon-26.1x.mcaddon"
  }
 ]

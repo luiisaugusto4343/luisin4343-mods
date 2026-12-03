@@ -1,4 +1,4 @@
-﻿# Luisin4343 — Mods de Minecraft
+# Luisin4343 — Mods de Minecraft
 
 Site com todos os meus mods: https://luiisaugusto4343.github.io/luisin4343-mods/
 
@@ -13,7 +13,7 @@ Os arquivos `.jar` ficam na página de [Releases](https://github.com/luiisaugust
 | Bounty Hunter | Fabric, Forge, NeoForge |
 | More Pickaxes | Fabric, Forge, NeoForge |
 | Pode Quebrar? | Fabric, NeoForge |
-| Villagers Customized | Fabric, Forge, NeoForge |
+| Villagers Customized | Fabric, Forge, NeoForge, Bedrock |
 | CapivaraCraft | Fabric |
 
 Co-op Local tem repositório próprio: https://github.com/luiisaugusto4343/coop-local

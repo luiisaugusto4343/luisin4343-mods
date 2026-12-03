@@ -30,7 +30,7 @@
 <header class="hero" id="top">
   <div class="wrap">
     <div>
-      <span class="chip"><b>v{{VER}}</b><span class="live"></span><span data-t="tag">{{TAG}}</span></span>{{BETA}}
+      <span class="chip"><b>v{{VER}}</b><span class="live"></span><span data-t="tag">{{TAG}}</span></span><span id="stBadges"></span>
       <span class="kicker">{{NAME}}</span>
       <h1 data-t="h" data-html>{{H}}</h1>
       <p class="lead" data-t="lead">{{LEAD}}</p>
@@ -140,6 +140,24 @@ function pickLoader(l){
   document.querySelectorAll('.lpanel,.ipanel').forEach(p=>p.classList.toggle('on',p.dataset.l===l));
 }
 document.querySelectorAll('.ltab,.itab').forEach(b=>b.onclick=()=>pickLoader(b.dataset.l));
+// status do mod, definido no painel /admin
+(function(){
+  const API=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?'http://localhost:8888/api/':'https://cooplocal.netlify.app/api/';
+  const ID='{{ID}}';
+  const W={pt:{beta:'Beta',alpha:'Alpha',soon:'Em breve',isNew:'Novo',soonMsg:'Este mod ainda não foi lançado. Volte em breve!'},en:{beta:'Beta',alpha:'Alpha',soon:'Coming soon',isNew:'New',soonMsg:'This mod has not been released yet. Check back soon!'},es:{beta:'Beta',alpha:'Alpha',soon:'Próximamente',isNew:'Nuevo',soonMsg:'Este mod todavía no se ha lanzado. ¡Vuelve pronto!'}};
+  let c=null;
+  function paint(){
+    if(!c)return;const l=W[(document.documentElement.lang||'pt').slice(0,2)]||W.pt;
+    const b=[c.isNew?`<span class="badge new">${l.isNew}</span>`:'',['beta','alpha','soon'].includes(c.status)?`<span class="badge ${c.status}">${l[c.status]}</span>`:''].join('');
+    document.getElementById('stBadges').innerHTML=b;
+    const soon=c.status==='soon';
+    document.querySelectorAll('.lpanel,#ltabs').forEach(e=>e.style.display=soon?'none':'');
+    let m=document.getElementById('soonMsg');
+    if(soon){if(!m){m=document.createElement('div');m.id='soonMsg';m.className='soonmsg';document.getElementById('ltabs').after(m)}m.textContent='⏳ '+l.soonMsg}else if(m)m.remove();
+  }
+  fetch(API+'config?site=luisin',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{c=j&&j.projects&&j.projects[ID]||{status:'stable'};paint()}).catch(()=>{});
+  new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+})();
 </script>
 </body>
 </html>
