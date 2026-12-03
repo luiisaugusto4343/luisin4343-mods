@@ -448,5 +448,16 @@
   "size": 72929,
   "tag": "villagers-customized-v1.0.0",
   "orig": "villagers_news_bedrock-1.0.0-addon-26.1x.mcaddon"
+ },
+ {
+  "p": "goods-time",
+  "loader": "shader",
+  "mc": "1.20.1",
+  "mcto": "26.3",
+  "ver": "1.5",
+  "file": "goods-time-shaders-1.5-mc1.20.1-26.3.zip",
+  "size": 49050,
+  "tag": "goods-time-v1.5",
+  "orig": "Goods_Time_1.20.1_to_26.2_.zip"
  }
 ]

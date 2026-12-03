@@ -15,6 +15,7 @@ Os arquivos `.jar` ficam na página de [Releases](https://github.com/luiisaugust
 | Pode Quebrar? | Fabric, NeoForge |
 | Villagers Customized | Fabric, Forge, NeoForge, Bedrock |
 | CapivaraCraft | Fabric |
+| Goods Time (shader) | Iris, OptiFine, Vitrail |
 
 Co-op Local tem repositório próprio: https://github.com/luiisaugusto4343/coop-local
 
