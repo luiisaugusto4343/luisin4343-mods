@@ -161,6 +161,60 @@ h2{font-family:var(--head);font-size:clamp(32px,4.4vw,50px);line-height:1.05;let
 .lcode{flex:none;width:42px;height:42px;border-radius:11px;display:grid;place-items:center;font:700 14px var(--mono);color:#04120a;background:linear-gradient(135deg,var(--g),var(--c))}
 .lopt strong{display:block;font-size:16px}.lopt small{color:var(--muted);font-size:13px}
 
+/* VOTO */
+.vote{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:22px;padding:12px 14px;border-radius:14px;background:var(--glass);border:1px solid var(--line);width:fit-content;max-width:100%}
+.vq{font-size:14px;font-weight:600;margin-right:4px}
+.vbtn{display:flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:10px;background:rgba(0,0,0,.3);border:1px solid var(--line-2);color:var(--muted);cursor:pointer;font:600 14px var(--mono);transition:.2s}
+.vbtn svg{width:18px;height:18px}
+.vbtn:hover{color:var(--text);transform:translateY(-1px)}
+.vbtn.up.on{color:#04120a;background:var(--g);border-color:var(--g);box-shadow:0 0 20px -4px rgba(74,222,128,.7)}
+.vbtn.down.on{color:#fff;background:#e11d48;border-color:#e11d48;box-shadow:0 0 20px -4px rgba(225,29,72,.7)}
+.vbtn.pop{animation:vpop .35s}
+@keyframes vpop{50%{transform:scale(1.18)}}
+.vbar{width:90px;height:6px;border-radius:9px;background:rgba(225,29,72,.5);overflow:hidden}
+.vbar i{display:block;height:100%;width:50%;background:var(--g);transition:width .4s}
+.vmsg{flex-basis:100%;font-size:12.5px;color:var(--muted);min-height:0}
+.vmsg:empty{display:none}
+/* COMENTÁRIOS */
+.cm-layout{display:grid;grid-template-columns:380px 1fr;gap:24px;align-items:start}
+.cm-form{padding:26px;display:grid;gap:16px;position:sticky;top:100px;background:var(--glass);border:1px solid var(--line);border-radius:var(--r)}
+.cm-form h3{font-family:var(--head);font-size:20px}
+.fld{display:grid;gap:7px;font-size:13px;color:var(--muted);position:relative}
+.fld input,.fld select,.fld textarea{width:100%;font:15px Inter,sans-serif;color:var(--text);background:rgba(0,0,0,.35);border:1px solid var(--line-2);border-radius:10px;padding:11px 13px;outline:none;resize:vertical}
+.fld select option{background:#0a0e18}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--c);box-shadow:0 0 0 3px rgba(34,211,238,.15)}
+.row2{display:grid;grid-template-columns:auto 1fr;gap:12px}
+.stars{display:flex;gap:2px;height:44px;align-items:center}
+.stars button{background:none;border:0;font-size:22px;color:rgba(255,255,255,.18);cursor:pointer;padding:1px}
+.stars button.on{color:var(--a);text-shadow:0 0 12px rgba(251,191,36,.5)}
+.count{position:absolute;right:10px;bottom:9px;font:11px var(--mono);color:var(--dim)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.cmmsg{min-height:1.2em;font-size:14px;margin-top:-4px}.cmmsg.ok{color:var(--g)}.cmmsg.err{color:#fb7185}
+.cmrules{font-size:12px;color:var(--dim);margin-top:-8px}
+#cmsend[disabled]{opacity:.6;pointer-events:none}
+.cm-summary{display:flex;align-items:center;gap:34px;padding:20px 26px;margin-bottom:16px;background:var(--glass);border:1px solid var(--line);border-radius:var(--r)}
+.cm-summary strong{display:block;font-family:var(--head);font-size:30px;line-height:1.1}
+.cm-summary span{font-size:13px;color:var(--muted)}
+.sumstars{margin-left:auto;font-size:22px;letter-spacing:2px;background:linear-gradient(90deg,var(--a) var(--pct,0%),rgba(255,255,255,.15) var(--pct,0%));-webkit-background-clip:text;background-clip:text;color:transparent}
+.cm-list{display:grid;gap:12px}
+.cm{display:flex;gap:16px;padding:20px 22px;background:var(--glass);border:1px solid var(--line);border-radius:var(--r)}
+.av{flex:none;width:44px;height:44px;border-radius:11px;display:grid;place-items:center;font:700 18px var(--head);color:#05070d}
+.cm-body{min-width:0;flex:1}
+.cm-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:6px}
+.cm-top b{font-size:15px}
+.cm-top .pchip{font:600 11px var(--mono);color:var(--c);padding:2px 8px;border-radius:6px;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.25)}
+.cm-top .st{color:var(--a);font-size:13px;letter-spacing:1px}
+.cm-top time{margin-left:auto;font-size:12px;color:var(--dim)}
+.cm-text{color:#c9d2e3;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
+.cm-del{margin-top:10px;background:none;border:1px solid rgba(251,113,133,.4);color:#fb7185;font:600 12px Inter,sans-serif;padding:5px 10px;border-radius:8px;cursor:pointer}
+.cm-empty{padding:40px 24px;text-align:center;color:var(--muted);background:var(--glass);border:1px solid var(--line);border-radius:var(--r)}
+.cm-empty .big{font-size:36px;margin-bottom:8px}
+.skel{height:92px;border-radius:var(--r);background:linear-gradient(90deg,var(--glass) 25%,rgba(255,255,255,.07) 50%,var(--glass) 75%);background-size:200% 100%;animation:shimmer 1.4s infinite}
+@keyframes shimmer{to{background-position:-200% 0}}
+.actions .dlq{flex:none;padding:9px 13px;font-family:var(--mono)}
+@media (max-width:980px){.cm-layout{grid-template-columns:1fr}.cm-form{position:static}}
+@media (max-width:860px){.vote{margin:22px auto 0;justify-content:center}}
+@media (max-width:620px){.cm-summary{gap:20px;padding:16px 18px}.cm{padding:16px}.cm-top time{margin-left:0;width:100%}.row2{grid-template-columns:1fr}}
 footer{padding:40px 0 60px;color:var(--dim);font-size:13px;border-top:1px solid var(--line);margin-top:40px}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
@@ -194,7 +248,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 <nav><div class="bar"><div class="inner">
   <a href="#" class="brand"><img src="img/luisin.jpg" alt="">Luisin4343</a>
-  <div class="links"><a href="#sobre" data-t="navAbout">Sobre</a><a href="#projetos" data-t="navProjects">Projetos</a></div>
+  <div class="links"><a href="#sobre" data-t="navAbout">Sobre</a><a href="#projetos" data-t="navProjects">Projetos</a><a href="#comentarios" data-t="navComments">Comentários</a></div>
   <button class="langbtn" id="langbtn" aria-label="Idioma / Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><b>PT</b></button>
 </div></div></nav>
 
@@ -211,6 +265,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <div class="cta">
         <a href="#projetos" class="btn btn-primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span data-t="seeProjects">Ver projetos</span></a>
         <a href="https://github.com/luiisaugusto4343" target="_blank" rel="noopener" class="btn btn-ghost"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.3-1.7-1.3-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a>
+      </div>
+      <div class="vote" id="vote">
+        <span class="vq" data-t="voteQ">Curte meu conteúdo?</span>
+        <button class="vbtn up" data-v="up" aria-label="Like"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 10v11H3V10zM7 10l4-8a3 3 0 0 1 3 3v4h5.5a2 2 0 0 1 2 2.3l-1.4 8a2 2 0 0 1-2 1.7H7"/></svg><b id="vup">–</b></button>
+        <button class="vbtn down" data-v="down" aria-label="Dislike"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M17 14V3h4v11zM17 14l-4 8a3 3 0 0 1-3-3v-4H4.5a2 2 0 0 1-2-2.3l1.4-8a2 2 0 0 1 2-1.7H17"/></svg><b id="vdown">–</b></button>
+        <span class="vbar"><i id="vbar"></i></span>
+        <span class="vmsg" id="vmsg"></span>
       </div>
     </div>
   </div>
@@ -246,6 +307,37 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   </div>
 </section>
 
+<section id="comentarios">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow" data-t="cmEyebrow">Comunidade</div>
+        <h2 data-t="cmTitle" data-html>O que a galera <span class="gtext">acha</span></h2>
+      </div>
+      <p data-t="cmSub">Jogou algum mod meu? Deixa um comentário! Não precisa de conta, é só escolher um nome.</p>
+    </div>
+    <div class="cm-layout">
+      <form class="cm-form" id="cmform" novalidate>
+        <h3 data-t="cmFormTitle">Deixe seu comentário</h3>
+        <label class="fld"><span data-t="cmName">Seu nome</span><input id="cmname" maxlength="24" autocomplete="nickname" data-ph="cmNamePh" placeholder="Ex.: Steve_BR"></label>
+        <div class="row2">
+          <div class="fld"><span data-t="cmRating">Nota</span><div class="stars" id="cmstars"><button type="button" data-v="1">★</button><button type="button" data-v="2">★</button><button type="button" data-v="3">★</button><button type="button" data-v="4">★</button><button type="button" data-v="5">★</button></div></div>
+          <label class="fld"><span data-t="cmProject">Sobre qual mod?</span><select id="cmproj"></select></label>
+        </div>
+        <label class="fld"><span data-t="cmText">Comentário</span><textarea id="cmtext" maxlength="600" rows="5" data-ph="cmTextPh" placeholder="O que achou?"></textarea><small class="count"><b id="cmcount">0</b>/600</small></label>
+        <input class="hp" id="cmhp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn btn-primary" id="cmsend" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg><span data-t="cmSend">Publicar comentário</span></button>
+        <p class="cmmsg" id="cmmsg" role="status"></p>
+        <p class="cmrules" data-t="cmRules">Seja gentil: palavrões, ofensas e links são bloqueados.</p>
+      </form>
+      <div>
+        <div class="cm-summary" id="cmsum"><div><strong id="cmtotal">0</strong><span id="cmtotalL"></span></div><div><strong id="cmavg">–</strong><span data-t="cmAvg">nota média</span></div><div class="sumstars" id="cmavgstars">★★★★★</div></div>
+        <div class="cm-list" id="cmlist"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <footer><div class="wrap">
   <span>© 2026 Luisin4343</span>
   <span data-t="disclaimer">Mods feitos por fãs. Não é um produto oficial do Minecraft nem associado à Mojang ou Microsoft.</span>
@@ -268,10 +360,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 <script>
 const DL_BASE = 'https://github.com/luiisaugusto4343/luisin4343-mods/releases/download/';
-const FILES = [{"p":"bounty-hunter","loader":"forge","mc":"1.19.2","ver":"1.1.0","file":"bounty-hunter-1.1.0-forge-mc1.19.2.jar","size":23763,"tag":"bounty-hunter-v1.1.0"},{"p":"bounty-hunter","loader":"forge","mc":"1.20.1","ver":"1.1.0","file":"bounty-hunter-1.1.0-forge-mc1.20.1.jar","size":23884,"tag":"bounty-hunter-v1.1.0"},{"p":"bounty-hunter","loader":"fabric","mc":"26.1.2","ver":"1.1.0","file":"bounty-hunter-1.1.0-fabric-mc26.1.2.jar","size":25148,"tag":"bounty-hunter-v1.1.0"},{"p":"bounty-hunter","loader":"neoforge","mc":"26.1.2","ver":"1.1.0","file":"bounty-hunter-1.1.0-neoforge-mc26.1.2.jar","size":23327,"tag":"bounty-hunter-v1.1.0"},{"p":"bounty-hunter","loader":"fabric","mc":"26.2","ver":"1.1.0","file":"bounty-hunter-1.1.0-fabric-mc26.2.jar","size":23326,"tag":"bounty-hunter-v1.1.0"},{"p":"capivaracraft","loader":"fabric","mc":"1.21.1","ver":"1.0.0-beta.13","file":"capivaracraft-1.0.0-beta.13-fabric-mc1.21.1.jar","size":53612,"tag":"capivaracraft-v1.0.0-beta.13"},{"p":"capivaracraft","loader":"fabric","mc":"26.2","ver":"1.0.0-beta.13","file":"capivaracraft-1.0.0-beta.13-fabric-mc26.2.jar","size":58545,"tag":"capivaracraft-v1.0.0-beta.13"},{"p":"capivaracraft","loader":"fabric","mc":"26.3","ver":"1.0.0-beta.13","file":"capivaracraft-1.0.0-beta.13-fabric-mc26.3.jar","size":58269,"tag":"capivaracraft-v1.0.0-beta.13"},{"p":"entresonho","loader":"fabric","mc":"26.2","ver":"0.9.1","file":"entresonho-0.9.1-fabric-mc26.2.jar","size":2559022,"tag":"entresonho-v0.9.1"},{"p":"more-pickaxes","loader":"fabric","mc":"26.1.2","ver":"1.0.0","file":"more-pickaxes-1.0.0-fabric-mc26.1.2.jar","size":8589870,"tag":"more-pickaxes-v1.0.0"},{"p":"more-pickaxes","loader":"fabric","mc":"26.2","ver":"1.0.0","file":"more-pickaxes-1.0.0-fabric-mc26.2.jar","size":8592569,"tag":"more-pickaxes-v1.0.0"},{"p":"more-pickaxes","loader":"forge","mc":"1.19.4","ver":"1.0.0","file":"more-pickaxes-1.0.0-forge-mc1.19.4.jar","size":9191028,"tag":"more-pickaxes-v1.0.0"},{"p":"more-pickaxes","loader":"forge","mc":"1.20.1","ver":"1.0.0","file":"more-pickaxes-1.0.0-forge-mc1.20.1.jar","size":9191222,"tag":"more-pickaxes-v1.0.0"},{"p":"more-pickaxes","loader":"neoforge","mc":"1.21.1","ver":"1.0.0","file":"more-pickaxes-1.0.0-neoforge-mc1.21.1.jar","size":8563112,"tag":"more-pickaxes-v1.0.0"},{"p":"more-pickaxes","loader":"neoforge","mc":"26.1.2","ver":"1.0.0","file":"more-pickaxes-1.0.0-neoforge-mc26.1.2.jar","size":8560306,"tag":"more-pickaxes-v1.0.0"},{"p":"more-pickaxes","loader":"neoforge","mc":"26.2","ver":"1.0.0","file":"more-pickaxes-1.0.0-neoforge-mc26.2.jar","size":8560305,"tag":"more-pickaxes-v1.0.0"},{"p":"novos-minerios","loader":"fabric","mc":"1.21.11","ver":"1.1.1","file":"novos-minerios-1.1.1-fabric-mc1.21.11.jar","size":1423239,"tag":"novos-minerios-v1.1.1"},{"p":"novos-minerios","loader":"fabric","mc":"1.21.8","ver":"1.1.1","file":"novos-minerios-1.1.1-fabric-mc1.21.8.jar","size":1423257,"tag":"novos-minerios-v1.1.1"},{"p":"novos-minerios","loader":"fabric","mc":"26.1.2","ver":"1.1.1","file":"novos-minerios-1.1.1-fabric-mc26.1.2.jar","size":1432243,"tag":"novos-minerios-v1.1.1"},{"p":"novos-minerios","loader":"fabric","mc":"26.2","ver":"1.1.1","file":"novos-minerios-1.1.1-fabric-mc26.2.jar","size":97155,"tag":"novos-minerios-v1.1.1"},{"p":"pode-quebrar","loader":"fabric","mc":"26.2","ver":"1.0.3","file":"pode-quebrar-1.0.3-fabric-mc26.2.jar","size":14957,"tag":"pode-quebrar-v1.0.4"},{"p":"pode-quebrar","loader":"fabric","mc":"1.21.11","ver":"1.0.4","file":"pode-quebrar-1.0.4-fabric-mc1.21.11.jar","size":38065,"tag":"pode-quebrar-v1.0.4"},{"p":"pode-quebrar","loader":"fabric","mc":"26.1.2","ver":"1.0.4","file":"pode-quebrar-1.0.4-fabric-mc26.1.2.jar","size":38493,"tag":"pode-quebrar-v1.0.4"},{"p":"pode-quebrar","loader":"neoforge","mc":"26.1.2","ver":"1.0.0","file":"pode-quebrar-1.0.0-neoforge-mc26.1.2.jar","size":37884,"tag":"pode-quebrar-v1.0.4"},{"p":"pode-quebrar","loader":"neoforge","mc":"26.2","ver":"1.0.0","file":"pode-quebrar-1.0.0-neoforge-mc26.2.jar","size":37915,"tag":"pode-quebrar-v1.0.4"},{"p":"pvp-training","loader":"fabric","mc":"1.21.11","ver":"3.4.2","file":"pvp-training-3.4.2-fabric-mc1.21.11.jar","size":14198,"tag":"pvp-training-v3.4.2"},{"p":"pvp-training","loader":"fabric","mc":"26.1.2","ver":"3.4.2","file":"pvp-training-3.4.2-fabric-mc26.1.2.jar","size":14498,"tag":"pvp-training-v3.4.2"},{"p":"pvp-training","loader":"fabric","mc":"26.2","ver":"3.4.2","file":"pvp-training-3.4.2-fabric-mc26.2.jar","size":14506,"tag":"pvp-training-v3.4.2"},{"p":"pvp-training","loader":"forge","mc":"1.19.2","ver":"3.4.2","file":"pvp-training-3.4.2-forge-mc1.19.2.jar","size":12719,"tag":"pvp-training-v3.4.2"},{"p":"pvp-training","loader":"forge","mc":"1.20.1","ver":"3.4.2","file":"pvp-training-3.4.2-forge-mc1.20.1.jar","size":13298,"tag":"pvp-training-v3.4.2"},{"p":"pvp-training","loader":"forge","mc":"1.21.11","ver":"3.4.2","file":"pvp-training-3.4.2-forge-mc1.21.11.jar","size":13427,"tag":"pvp-training-v3.4.2"},{"p":"pvp-training","loader":"neoforge","mc":"1.21.11","ver":"3.4.2","file":"pvp-training-3.4.2-neoforge-mc1.21.11.jar","size":13664,"tag":"pvp-training-v3.4.2"},{"p":"pvp-training","loader":"neoforge","mc":"26.1.2","ver":"3.4.2","file":"pvp-training-3.4.2-neoforge-mc26.1.2.jar","size":14405,"tag":"pvp-training-v3.4.2"},{"p":"pvp-training","loader":"neoforge","mc":"26.2","ver":"3.4.2","file":"pvp-training-3.4.2-neoforge-mc26.2.jar","size":14416,"tag":"pvp-training-v3.4.2"},{"p":"someone-is-watching","loader":"fabric","mc":"1.20.1","ver":"1.0.1","file":"someone-is-watching-1.0.1-fabric-mc1.20.1.jar","size":480229,"tag":"someone-is-watching-v1.0.1"},{"p":"villagers-news","loader":"forge","mc":"1.19.4","ver":"1.0.0","file":"villagers-news-1.0.0-forge-mc1.19.4.jar","size":764129,"tag":"villagers-news-v1.0.0"},{"p":"villagers-news","loader":"fabric","mc":"1.21.1","ver":"1.0.0","file":"villagers-news-1.0.0-fabric-mc1.21.1.jar","size":67292,"tag":"villagers-news-v1.0.0"},{"p":"villagers-news","loader":"fabric","mc":"1.21.11","ver":"1.0.0","file":"villagers-news-1.0.0-fabric-mc1.21.11.jar","size":171666,"tag":"villagers-news-v1.0.0"},{"p":"villagers-news","loader":"fabric","mc":"26.1.2","ver":"1.0.0","file":"villagers-news-1.0.0-fabric-mc26.1.2.jar","size":176273,"tag":"villagers-news-v1.0.0"},{"p":"villagers-news","loader":"fabric","mc":"26.2","ver":"1.0.0","file":"villagers-news-1.0.0-fabric-mc26.2.jar","size":174057,"tag":"villagers-news-v1.0.0"},{"p":"villagers-news","loader":"forge","mc":"1.20.1","ver":"1.0.0","file":"villagers-news-1.0.0-forge-mc1.20.1.jar","size":764274,"tag":"villagers-news-v1.0.0"},{"p":"villagers-news","loader":"neoforge","mc":"26.1.2","ver":"1.0.0","file":"villagers-news-1.0.0-neoforge-mc26.1.2.jar","size":156280,"tag":"villagers-news-v1.0.0"},{"p":"villagers-news","loader":"neoforge","mc":"1.21.1","ver":"1.0.0","file":"villagers-news-1.0.0-neoforge-mc1.21.1.jar","size":134568,"tag":"villagers-news-v1.0.0"},{"p":"villagers-news","loader":"neoforge","mc":"26.2","ver":"1.0.0","file":"villagers-news-1.0.0-neoforge-mc26.2.jar","size":156551,"tag":"villagers-news-v1.0.0"}];
+const FILES = [{"p":"bounty-hunter","loader":"forge","mc":"1.19.2","ver":"1.1.0","file":"bounty-hunter-1.1.0-forge-mc1.19.2.jar","size":23763,"tag":"bounty-hunter-v1.1.0"},{"p":"bounty-hunter","loader":"forge","mc":"1.20.1","ver":"1.1.0","file":"bounty-hunter-1.1.0-forge-mc1.20.1.jar","size":23884,"tag":"bounty-hunter-v1.1.0"},{"p":"bounty-hunter","loader":"fabric","mc":"26.1.2","ver":"1.1.0","file":"bounty-hunter-1.1.0-fabric-mc26.1.2.jar","size":25148,"tag":"bounty-hunter-v1.1.0"},{"p":"bounty-hunter","loader":"neoforge","mc":"26.1.2","ver":"1.1.0","file":"bounty-hunter-1.1.0-neoforge-mc26.1.2.jar","size":23327,"tag":"bounty-hunter-v1.1.0"},{"p":"bounty-hunter","loader":"fabric","mc":"26.2","ver":"1.1.0","file":"bounty-hunter-1.1.0-fabric-mc26.2.jar","size":23326,"tag":"bounty-hunter-v1.1.0"},{"p":"capivaracraft","loader":"fabric","mc":"1.21.1","ver":"1.0.0-beta.13","file":"capivaracraft-1.0.0-beta.13-fabric-mc1.21.1.jar","size":53612,"tag":"capivaracraft-v1.0.0-beta.13"},{"p":"capivaracraft","loader":"fabric","mc":"26.2","ver":"1.0.0-beta.13","file":"capivaracraft-1.0.0-beta.13-fabric-mc26.2.jar","size":58545,"tag":"capivaracraft-v1.0.0-beta.13"},{"p":"capivaracraft","loader":"fabric","mc":"26.3","ver":"1.0.0-beta.13","file":"capivaracraft-1.0.0-beta.13-fabric-mc26.3.jar","size":58269,"tag":"capivaracraft-v1.0.0-beta.13"},{"p":"entresonho","loader":"fabric","mc":"26.2","ver":"0.9.1","file":"entresonho-0.9.1-fabric-mc26.2.jar","size":2559022,"tag":"entresonho-v0.9.1"},{"p":"more-pickaxes","loader":"fabric","mc":"26.1.2","ver":"1.0.0","file":"more-pickaxes-1.0.0-fabric-mc26.1.2.jar","size":8589870,"tag":"more-pickaxes-v1.0.0"},{"p":"more-pickaxes","loader":"fabric","mc":"26.2","ver":"1.0.0","file":"more-pickaxes-1.0.0-fabric-mc26.2.jar","size":8592569,"tag":"more-pickaxes-v1.0.0"},{"p":"more-pickaxes","loader":"forge","mc":"1.19.4","ver":"1.0.0","file":"more-pickaxes-1.0.0-forge-mc1.19.4.jar","size":9191028,"tag":"more-pickaxes-v1.0.0"},{"p":"more-pickaxes","loader":"forge","mc":"1.20.1","ver":"1.0.0","file":"more-pickaxes-1.0.0-forge-mc1.20.1.jar","size":9191222,"tag":"more-pickaxes-v1.0.0"},{"p":"more-pickaxes","loader":"neoforge","mc":"1.21.1","ver":"1.0.0","file":"more-pickaxes-1.0.0-neoforge-mc1.21.1.jar","size":8563112,"tag":"more-pickaxes-v1.0.0"},{"p":"more-pickaxes","loader":"neoforge","mc":"26.1.2","ver":"1.0.0","file":"more-pickaxes-1.0.0-neoforge-mc26.1.2.jar","size":8560306,"tag":"more-pickaxes-v1.0.0"},{"p":"more-pickaxes","loader":"neoforge","mc":"26.2","ver":"1.0.0","file":"more-pickaxes-1.0.0-neoforge-mc26.2.jar","size":8560305,"tag":"more-pickaxes-v1.0.0"},{"p":"novos-minerios","loader":"fabric","mc":"1.21.11","ver":"1.1.1","file":"novos-minerios-1.1.1-fabric-mc1.21.11.jar","size":1423239,"tag":"novos-minerios-v1.1.1"},{"p":"novos-minerios","loader":"fabric","mc":"1.21.8","ver":"1.1.1","file":"novos-minerios-1.1.1-fabric-mc1.21.8.jar","size":1423257,"tag":"novos-minerios-v1.1.1"},{"p":"novos-minerios","loader":"fabric","mc":"26.1.2","ver":"1.1.1","file":"novos-minerios-1.1.1-fabric-mc26.1.2.jar","size":1432243,"tag":"novos-minerios-v1.1.1"},{"p":"novos-minerios","loader":"fabric","mc":"26.2","ver":"1.1.1","file":"novos-minerios-1.1.1-fabric-mc26.2.jar","size":97155,"tag":"novos-minerios-v1.1.1"},{"p":"pode-quebrar","loader":"fabric","mc":"26.2","ver":"1.0.3","file":"pode-quebrar-1.0.3-fabric-mc26.2.jar","size":14957,"tag":"pode-quebrar-v1.0.4"},{"p":"pode-quebrar","loader":"fabric","mc":"1.21.11","ver":"1.0.4","file":"pode-quebrar-1.0.4-fabric-mc1.21.11.jar","size":38065,"tag":"pode-quebrar-v1.0.4"},{"p":"pode-quebrar","loader":"fabric","mc":"26.1.2","ver":"1.0.4","file":"pode-quebrar-1.0.4-fabric-mc26.1.2.jar","size":38493,"tag":"pode-quebrar-v1.0.4"},{"p":"pode-quebrar","loader":"neoforge","mc":"26.1.2","ver":"1.0.0","file":"pode-quebrar-1.0.0-neoforge-mc26.1.2.jar","size":37884,"tag":"pode-quebrar-v1.0.4"},{"p":"pode-quebrar","loader":"neoforge","mc":"26.2","ver":"1.0.0","file":"pode-quebrar-1.0.0-neoforge-mc26.2.jar","size":37915,"tag":"pode-quebrar-v1.0.4"},{"p":"pvp-training","loader":"fabric","mc":"1.21.11","ver":"3.4.2","file":"pvp-training-3.4.2-fabric-mc1.21.11.jar","size":14198,"tag":"pvp-training-v3.4.2"},{"p":"pvp-training","loader":"fabric","mc":"26.1.2","ver":"3.4.2","file":"pvp-training-3.4.2-fabric-mc26.1.2.jar","size":14498,"tag":"pvp-training-v3.4.2"},{"p":"pvp-training","loader":"fabric","mc":"26.2","ver":"3.4.2","file":"pvp-training-3.4.2-fabric-mc26.2.jar","size":14506,"tag":"pvp-training-v3.4.2"},{"p":"pvp-training","loader":"forge","mc":"1.19.2","ver":"3.4.2","file":"pvp-training-3.4.2-forge-mc1.19.2.jar","size":12719,"tag":"pvp-training-v3.4.2"},{"p":"pvp-training","loader":"forge","mc":"1.20.1","ver":"3.4.2","file":"pvp-training-3.4.2-forge-mc1.20.1.jar","size":13298,"tag":"pvp-training-v3.4.2"},{"p":"pvp-training","loader":"forge","mc":"1.21.11","ver":"3.4.2","file":"pvp-training-3.4.2-forge-mc1.21.11.jar","size":13427,"tag":"pvp-training-v3.4.2"},{"p":"pvp-training","loader":"neoforge","mc":"1.21.11","ver":"3.4.2","file":"pvp-training-3.4.2-neoforge-mc1.21.11.jar","size":13664,"tag":"pvp-training-v3.4.2"},{"p":"pvp-training","loader":"neoforge","mc":"26.1.2","ver":"3.4.2","file":"pvp-training-3.4.2-neoforge-mc26.1.2.jar","size":14405,"tag":"pvp-training-v3.4.2"},{"p":"pvp-training","loader":"neoforge","mc":"26.2","ver":"3.4.2","file":"pvp-training-3.4.2-neoforge-mc26.2.jar","size":14416,"tag":"pvp-training-v3.4.2"},{"p":"someone-is-watching","loader":"fabric","mc":"1.20.1","ver":"1.0.1","file":"someone-is-watching-1.0.1-fabric-mc1.20.1.jar","size":480229,"tag":"someone-is-watching-v1.0.1"},{"p":"villagers-customized","loader":"forge","mc":"1.19.4","ver":"1.0.0","file":"villagers-customized-1.0.0-forge-mc1.19.4.jar","size":764129,"tag":"villagers-customized-v1.0.0"},{"p":"villagers-customized","loader":"fabric","mc":"1.21.1","ver":"1.0.0","file":"villagers-customized-1.0.0-fabric-mc1.21.1.jar","size":67292,"tag":"villagers-customized-v1.0.0"},{"p":"villagers-customized","loader":"fabric","mc":"1.21.11","ver":"1.0.0","file":"villagers-customized-1.0.0-fabric-mc1.21.11.jar","size":171666,"tag":"villagers-customized-v1.0.0"},{"p":"villagers-customized","loader":"fabric","mc":"26.1.2","ver":"1.0.0","file":"villagers-customized-1.0.0-fabric-mc26.1.2.jar","size":176273,"tag":"villagers-customized-v1.0.0"},{"p":"villagers-customized","loader":"fabric","mc":"26.2","ver":"1.0.0","file":"villagers-customized-1.0.0-fabric-mc26.2.jar","size":174057,"tag":"villagers-customized-v1.0.0"},{"p":"villagers-customized","loader":"forge","mc":"1.20.1","ver":"1.0.0","file":"villagers-customized-1.0.0-forge-mc1.20.1.jar","size":764274,"tag":"villagers-customized-v1.0.0"},{"p":"villagers-customized","loader":"neoforge","mc":"26.1.2","ver":"1.0.0","file":"villagers-customized-1.0.0-neoforge-mc26.1.2.jar","size":156280,"tag":"villagers-customized-v1.0.0"},{"p":"villagers-customized","loader":"neoforge","mc":"1.21.1","ver":"1.0.0","file":"villagers-customized-1.0.0-neoforge-mc1.21.1.jar","size":134568,"tag":"villagers-customized-v1.0.0"},{"p":"villagers-customized","loader":"neoforge","mc":"26.2","ver":"1.0.0","file":"villagers-customized-1.0.0-neoforge-mc26.2.jar","size":156551,"tag":"villagers-customized-v1.0.0"}];
 
 const UI = {
-  pt:{navAbout:'Sobre',navProjects:'Projetos',online:'criando mods',chip:'Criador de mods de Minecraft',hello:'Oi, eu sou<br><span class="gtext">Luisin4343</span>',
+  pt:{navComments:'Comentários',page:'Ver página',voteQ:'Curte meu conteúdo?',voteThanks:'Valeu pelo voto! 💚',voteDown:'Poxa! Me conta nos comentários o que melhorar.',voteErr:'Não deu pra votar agora.',cmEyebrow:'Comunidade',cmTitle:'O que a galera <span class="gtext">acha</span>',cmSub:'Jogou algum mod meu? Deixa um comentário! Não precisa de conta, é só escolher um nome.',cmFormTitle:'Deixe seu comentário',cmName:'Seu nome',cmNamePh:'Ex.: Steve_BR',cmRating:'Nota',cmProject:'Sobre qual mod?',cmAnyProj:'Todos / geral',cmText:'Comentário',cmTextPh:'O que achou?',cmSend:'Publicar comentário',cmRules:'Seja gentil: palavrões, ofensas e links são bloqueados.',cmAvg:'nota média',cmTotal:n=>n===1?'comentário':'comentários',cmSending:'Enviando...',cmOk:'Comentário publicado! Valeu! 🎉',cmEmpty:'Ninguém comentou ainda.',cmEmptySub:'Seja o primeiro!',cmLoadErr:'Não foi possível carregar os comentários agora.',cmDel:'Apagar',cmDelQ:'Apagar este comentário?',cmErr:{name:'Escolha um nome com pelo menos 2 letras.',text:'Escreva um comentário com pelo menos 3 letras.',link:'Links não são permitidos.',bad:'Seu comentário tem palavras bloqueadas. Tenta de novo sem palavrão!',slow:'Calma! Espere alguns segundos antes de comentar de novo.',net:'Não deu pra enviar. Verifique sua internet e tente de novo.',down:'O sistema de comentários está fora do ar agora.'},navAbout:'Sobre',navProjects:'Projetos',online:'criando mods',chip:'Criador de mods de Minecraft',hello:'Oi, eu sou<br><span class="gtext">Luisin4343</span>',
     bio:'<p>Amo <strong>Minecraft</strong> e passo meu tempo livre criando mods para ele: de minérios e picaretas novas a dimensões de sonho, terror psicológico, treino de PvP e até um jeito de jogar <strong>co-op no mesmo PC</strong>.</p><p>Faço versões para <strong>Fabric, Forge e NeoForge</strong>, do 1.19 até as versões mais novas. Também mexo com servidores, bots de Discord e sites. Tudo aqui é grátis. Divirta-se! 💚</p>',
     seeProjects:'Ver projetos',stProj:'projetos',stFiles:'arquivos para baixar',stLoaders:'loaders: Fabric, Forge, NeoForge',stVers:'versões do Minecraft',
     projEyebrow:'Projetos',projTitle:'Meus <span class="gtext">mods</span>',projSub:'Todos gratuitos. Escolha um projeto, clique em baixar e pegue o arquivo da sua versão do Minecraft.',
@@ -279,7 +371,7 @@ const UI = {
     latest:'Destaque',beta:'Beta',modVer:'versão',close:'Fechar',chooseVer:'Escolha a versão do seu Minecraft:',
     needApi:l=>`Precisa do ${l==='fabric'?'Fabric Loader + Fabric API':l==='forge'?'Forge':'NeoForge'} instalado.`,
     disclaimer:'Mods feitos por fãs. Não é um produto oficial do Minecraft nem associado à Mojang ou Microsoft.'},
-  en:{navAbout:'About',navProjects:'Projects',online:'making mods',chip:'Minecraft mod creator',hello:'Hi, I\'m<br><span class="gtext">Luisin4343</span>',
+  en:{navComments:'Comments',page:'Open page',voteQ:'Like my content?',voteThanks:'Thanks for voting! 💚',voteDown:'Oh no! Tell me in the comments what to improve.',voteErr:'Couldn\'t vote right now.',cmEyebrow:'Community',cmTitle:'What people <span class="gtext">think</span>',cmSub:'Played one of my mods? Leave a comment! No account needed — just pick a name.',cmFormTitle:'Leave a comment',cmName:'Your name',cmNamePh:'e.g. Steve_US',cmRating:'Rating',cmProject:'Which mod?',cmAnyProj:'All / general',cmText:'Comment',cmTextPh:'What did you think?',cmSend:'Post comment',cmRules:'Be kind: swearing, insults and links are blocked.',cmAvg:'average rating',cmTotal:n=>n===1?'comment':'comments',cmSending:'Sending...',cmOk:'Comment posted! Thanks! 🎉',cmEmpty:'No comments yet.',cmEmptySub:'Be the first!',cmLoadErr:'Couldn\'t load comments right now.',cmDel:'Delete',cmDelQ:'Delete this comment?',cmErr:{name:'Pick a name with at least 2 letters.',text:'Write a comment with at least 3 letters.',link:'Links are not allowed.',bad:'Your comment has blocked words. Try again without swearing!',slow:'Easy! Wait a few seconds before commenting again.',net:'Couldn\'t send. Check your connection and try again.',down:'The comment system is down right now.'},navAbout:'About',navProjects:'Projects',online:'making mods',chip:'Minecraft mod creator',hello:'Hi, I\'m<br><span class="gtext">Luisin4343</span>',
     bio:'<p>I\'m passionate about <strong>Minecraft</strong> and spend my free time making mods for it: from new ores and pickaxes to dream dimensions, psychological horror, PvP training and even a way to play <strong>co-op on the same PC</strong>.</p><p>I build versions for <strong>Fabric, Forge and NeoForge</strong>, from 1.19 up to the newest releases. I also work on servers, Discord bots and websites. Everything here is free. Have fun! 💚</p>',
     seeProjects:'See projects',stProj:'projects',stFiles:'files to download',stLoaders:'loaders: Fabric, Forge, NeoForge',stVers:'Minecraft versions',
     projEyebrow:'Projects',projTitle:'My <span class="gtext">mods</span>',projSub:'All free. Pick a project, hit download and grab the file for your Minecraft version.',
@@ -287,7 +379,7 @@ const UI = {
     latest:'Featured',beta:'Beta',modVer:'version',close:'Close',chooseVer:'Pick your Minecraft version:',
     needApi:l=>`Requires ${l==='fabric'?'Fabric Loader + Fabric API':l==='forge'?'Forge':'NeoForge'}.`,
     disclaimer:'Fan-made mods. Not an official Minecraft product and not associated with Mojang or Microsoft.'},
-  es:{navAbout:'Sobre mí',navProjects:'Proyectos',online:'creando mods',chip:'Creador de mods de Minecraft',hello:'Hola, soy<br><span class="gtext">Luisin4343</span>',
+  es:{navComments:'Comentarios',page:'Ver página',voteQ:'¿Te gusta mi contenido?',voteThanks:'¡Gracias por votar! 💚',voteDown:'¡Vaya! Cuéntame en los comentarios qué mejorar.',voteErr:'No se pudo votar ahora.',cmEyebrow:'Comunidad',cmTitle:'Lo que la gente <span class="gtext">opina</span>',cmSub:'¿Jugaste alguno de mis mods? ¡Deja un comentario! No necesitas cuenta, solo elige un nombre.',cmFormTitle:'Deja tu comentario',cmName:'Tu nombre',cmNamePh:'Ej.: Steve_ES',cmRating:'Nota',cmProject:'¿Sobre qué mod?',cmAnyProj:'Todos / general',cmText:'Comentario',cmTextPh:'¿Qué te pareció?',cmSend:'Publicar comentario',cmRules:'Sé amable: las groserías, insultos y enlaces están bloqueados.',cmAvg:'nota media',cmTotal:n=>n===1?'comentario':'comentarios',cmSending:'Enviando...',cmOk:'¡Comentario publicado! ¡Gracias! 🎉',cmEmpty:'Nadie ha comentado todavía.',cmEmptySub:'¡Sé el primero!',cmLoadErr:'No se pudieron cargar los comentarios ahora.',cmDel:'Borrar',cmDelQ:'¿Borrar este comentario?',cmErr:{name:'Elige un nombre con al menos 2 letras.',text:'Escribe un comentario con al menos 3 letras.',link:'No se permiten enlaces.',bad:'Tu comentario tiene palabras bloqueadas. ¡Inténtalo sin groserías!',slow:'¡Calma! Espera unos segundos antes de comentar otra vez.',net:'No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.',down:'El sistema de comentarios no funciona ahora.'},navAbout:'Sobre mí',navProjects:'Proyectos',online:'creando mods',chip:'Creador de mods de Minecraft',hello:'Hola, soy<br><span class="gtext">Luisin4343</span>',
     bio:'<p>Me apasiona <strong>Minecraft</strong> y paso mi tiempo libre creando mods: desde minerales y picos nuevos hasta dimensiones de sueño, terror psicológico, entrenamiento PvP y hasta una forma de jugar <strong>co-op en el mismo PC</strong>.</p><p>Hago versiones para <strong>Fabric, Forge y NeoForge</strong>, desde la 1.19 hasta las más nuevas. También trabajo con servidores, bots de Discord y sitios web. Todo aquí es gratis. ¡Diviértete! 💚</p>',
     seeProjects:'Ver proyectos',stProj:'proyectos',stFiles:'archivos para descargar',stLoaders:'loaders: Fabric, Forge, NeoForge',stVers:'versiones de Minecraft',
     projEyebrow:'Proyectos',projTitle:'Mis <span class="gtext">mods</span>',projSub:'Todos gratis. Elige un proyecto, pulsa descargar y toma el archivo de tu versión de Minecraft.',
@@ -335,7 +427,7 @@ const PROJECTS = [
    t:{pt:{tag:'Proteja suas ferramentas',d:'Avisa quando você usa a ferramenta errada, recomenda a certa e ajuda a preservar a durabilidade dos seus itens.',f:['Aviso de ferramenta inadequada','Recomenda a ferramenta certa']},
       en:{tag:'Protect your tools',d:'Warns you when you\'re using the wrong tool, recommends the right one and helps preserve your items\' durability.',f:['Wrong-tool warning','Recommends the right tool']},
       es:{tag:'Protege tus herramientas',d:'Te avisa cuando usas la herramienta equivocada, recomienda la correcta y ayuda a preservar la durabilidad de tus objetos.',f:['Aviso de herramienta inadecuada','Recomienda la herramienta correcta']}}},
-  {id:'villagers-news',name:'Villagers News',sub:'Villagers Customized',art:{svg:VILLAGER_SVG,bg:'radial-gradient(circle at 50% 40%,#2a3a1e,#0e140a 70%)'},
+  {id:'villagers-customized',name:'Villagers Customized',art:{svg:VILLAGER_SVG,bg:'radial-gradient(circle at 50% 40%,#2a3a1e,#0e140a 70%)'},
    t:{pt:{tag:'13 aldeões personalizados',d:'Novos aldeões com visual próprio: Herobrine, Médico, Policial, Construtor, Esqueleto, Prisioneiro, Royale e muito mais, cada um com seu ovo de spawn.',f:['13 aldeões diferentes','Ovos de spawn para todos']},
       en:{tag:'13 custom villagers',d:'New villagers with their own look: Herobrine, Medic, Police, Builder, Skeleton, Prisoner, Royale and more, each with its own spawn egg.',f:['13 different villagers','Spawn eggs for all']},
       es:{tag:'13 aldeanos personalizados',d:'Nuevos aldeanos con estilo propio: Herobrine, Médico, Policía, Constructor, Esqueleto, Prisionero, Royale y más, cada uno con su huevo de spawn.',f:['13 aldeanos diferentes','Huevos de spawn para todos']}}},
@@ -379,7 +471,7 @@ function render(){
         <div class="tags">${p.loaders.map(l=>`<span class="tag ${l}">${LOADER_NAME[l]}</span>`).join('')}<span class="tag mc">MC ${esc(range)}</span></div>
         <div class="actions">${p.link
           ?`<a class="btn btn-primary btn-sm" href="${p.link}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg>${esc(u.site)}</a>`
-          :`<button class="btn btn-primary btn-sm" data-dl="${p.id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>${esc(u.download)} · ${esc(u.files(p.files.length))}</button>`}</div>
+          :`<a class="btn btn-primary btn-sm" href="p/${p.id}/">${esc(u.page)}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><button class="btn btn-ghost btn-sm dlq" data-dl="${p.id}" title="${esc(u.download)}" aria-label="${esc(u.download)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>${p.files.length}</button>`}</div>
       </div></article>`}).join('');
 }
 // a badge precisa ficar por cima do banner
@@ -423,6 +515,7 @@ function setLang(l,save){
   picker.querySelectorAll('.lopt').forEach(o=>o.classList.toggle('cur',o.dataset.lang===l));
   if(save){try{localStorage.setItem('luisin-lang',l)}catch(e){}}
   render();fixBadges();
+  if(window.CM_LANG)CM_LANG();
   if(modal.classList.contains('open'))closeModal();
 }
 picker.querySelectorAll('.lopt').forEach(o=>o.onclick=()=>{window.LANG_CHOSEN=true;setLang(o.dataset.lang,true);picker.classList.remove('open')});
@@ -431,6 +524,83 @@ picker.addEventListener('click',e=>{if(e.target===picker&&window.LANG_CHOSEN)pic
 let saved=null;try{saved=localStorage.getItem('luisin-lang')}catch(e){}
 const guess=(navigator.language||'pt').slice(0,2);
 if(saved){window.LANG_CHOSEN=true;setLang(saved,false)}else{setLang(UI[guess]?guess:'pt',false);picker.classList.add('open')}
+
+// ---- API (Netlify) ----
+const API='https://cooplocal.netlify.app/api/';
+const PROJ_NAME=id=>{const p=PROJECTS.find(x=>x.id===id);return p?p.name:''};
+
+// ---- Like / dislike ----
+(function(){
+  const box=document.getElementById('vote'),msg=document.getElementById('vmsg');let state=null;
+  function paint(){
+    if(!state)return;
+    document.getElementById('vup').textContent=state.up;document.getElementById('vdown').textContent=state.down;
+    const tot=state.up+state.down;document.getElementById('vbar').style.width=(tot?state.up/tot*100:50)+'%';
+    box.querySelectorAll('.vbtn').forEach(b=>b.classList.toggle('on',b.dataset.v===state.mine));
+  }
+  async function send(v){
+    try{const r=await fetch(API+'votes?site=luisin',{method:v?'POST':'GET',headers:{'content-type':'application/json'},body:v?JSON.stringify({vote:v}):undefined});if(!r.ok)throw 0;state=await r.json();paint();return true}
+    catch(e){msg.textContent=UI[LANG].voteErr;return false}
+  }
+  box.addEventListener('click',async e=>{
+    const b=e.target.closest('.vbtn');if(!b)return;
+    const v=state&&state.mine===b.dataset.v?'none':b.dataset.v;
+    if(state){const old=state.mine;if(old==='up')state.up--;if(old==='down')state.down--;if(v==='up')state.up++;if(v==='down')state.down++;state.mine=v;paint()}
+    b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');
+    if(await send(v))msg.textContent=v==='up'?UI[LANG].voteThanks:v==='down'?UI[LANG].voteDown:'';
+  });
+  send(null);
+})();
+
+// ---- Comentários ----
+(function(){
+  const $=id=>document.getElementById(id);
+  const form=$('cmform'),list=$('cmlist'),msg=$('cmmsg'),send=$('cmsend'),nameI=$('cmname'),textI=$('cmtext'),projI=$('cmproj');
+  let rating=0,data=null,loading=false,failed=false;
+  const COLORS=['#4ade80','#22d3ee','#fbbf24','#f472b6','#a78bfa','#fb923c','#34d399','#60a5fa'];
+  const color=n=>{let h=0;for(const ch of n)h=(h*31+ch.codePointAt(0))>>>0;return COLORS[h%COLORS.length]};
+  let adminKey=null;try{adminKey=localStorage.getItem('luisin-admin')}catch(e){}
+  function ago(t){const rtf=new Intl.RelativeTimeFormat(document.documentElement.lang,{numeric:'auto'});const s=Math.min(0,Math.round((t-Date.now())/1000)),a=-s;
+    if(a<60)return rtf.format(s,'second');if(a<3600)return rtf.format(Math.round(s/60),'minute');if(a<86400)return rtf.format(Math.round(s/3600),'hour');if(a<2592000)return rtf.format(Math.round(s/86400),'day');if(a<31536000)return rtf.format(Math.round(s/2592000),'month');return rtf.format(Math.round(s/31536000),'year')}
+  function fillProjects(){const cur=projI.value;projI.innerHTML=`<option value="">${esc(UI[LANG].cmAnyProj)}</option>`+PROJECTS.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');projI.value=cur}
+  function renderList(){
+    const u=UI[LANG];
+    if(loading&&!data){list.innerHTML='<div class="skel"></div><div class="skel"></div>';return}
+    if(failed&&!data){list.innerHTML=`<div class="cm-empty"><div class="big">📡</div>${esc(u.cmLoadErr)}</div>`;return}
+    const cs=data||[];$('cmtotal').textContent=cs.length;$('cmtotalL').textContent=u.cmTotal(cs.length);
+    const rated=cs.filter(c=>c.rating>0),avg=rated.length?rated.reduce((a,c)=>a+c.rating,0)/rated.length:0;
+    $('cmavg').textContent=rated.length?avg.toFixed(1).replace('.',LANG==='en'?'.':','):'–';$('cmavgstars').style.setProperty('--pct',(avg/5*100)+'%');
+    if(!cs.length){list.innerHTML=`<div class="cm-empty"><div class="big">💬</div><strong>${esc(u.cmEmpty)}</strong><br>${esc(u.cmEmptySub)}</div>`;return}
+    list.innerHTML=cs.map(c=>`<article class="cm"><span class="av" style="background:${color(c.name)}">${esc([...c.name][0].toUpperCase())}</span><div class="cm-body"><div class="cm-top"><b>${esc(c.name)}</b>${c.project&&PROJ_NAME(c.project)?`<span class="pchip">${esc(PROJ_NAME(c.project))}</span>`:''}${c.rating?`<span class="st">${'★'.repeat(c.rating)}</span>`:''}<time>${esc(ago(c.t))}</time></div><div class="cm-text">${esc(c.text)}</div>${adminKey?`<button class="cm-del" data-id="${esc(c.id)}">${esc(u.cmDel)}</button>`:''}</div></article>`).join('');
+  }
+  async function load(){loading=true;failed=false;renderList();try{const r=await fetch(API+'comments?site=luisin',{cache:'no-store'});if(!r.ok)throw 0;data=(await r.json()).comments||[]}catch(e){failed=true}loading=false;renderList()}
+  function setStars(v){rating=v;$('cmstars').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.v<=v))}
+  $('cmstars').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setStars(+b.dataset.v===rating?0:+b.dataset.v)});
+  const cnt=()=>$('cmcount').textContent=textI.value.length;['input','change'].forEach(ev=>textI.addEventListener(ev,cnt));cnt();
+  try{nameI.value=localStorage.getItem('luisin-name')||''}catch(e){}
+  const say=(t,ok)=>{msg.textContent=t;msg.className='cmmsg '+(ok?'ok':'err')};
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();const u=UI[LANG],name=nameI.value.trim(),text=textI.value.trim();
+    if(name.length<2)return say(u.cmErr.name);if(text.length<3)return say(u.cmErr.text);
+    send.disabled=true;say(u.cmSending,true);
+    try{const r=await fetch(API+'comments?site=luisin',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name,text,rating,project:projI.value,website:$('cmhp').value})});
+      const j=await r.json().catch(()=>({}));
+      if(!r.ok)return say(u.cmErr[j.error]||(r.status===404||r.status>=500?u.cmErr.down:u.cmErr.net));
+      try{localStorage.setItem('luisin-name',name)}catch(e){}
+      if(j.comment){data=[j.comment,...(data||[])];renderList()}
+      textI.value='';cnt();setStars(0);say(u.cmOk,true)}
+    catch(err){say(u.cmErr.net)}finally{send.disabled=false}
+  });
+  list.addEventListener('click',async e=>{const b=e.target.closest('.cm-del');if(!b||!adminKey||!confirm(UI[LANG].cmDelQ))return;
+    const r=await fetch(API+'comments?site=luisin&id='+encodeURIComponent(b.dataset.id),{method:'DELETE',headers:{'x-admin-key':adminKey}});
+    if(r.ok){data=data.filter(c=>c.id!==b.dataset.id);renderList()}else alert('Erro '+r.status)});
+  if(location.hash==='#admin'){const k=prompt('Chave de moderador:');if(k){adminKey=k;try{localStorage.setItem('luisin-admin',k)}catch(e){}}history.replaceState(null,'','#comentarios');setTimeout(()=>$('comentarios').scrollIntoView(),50)}
+  window.CM_LANG=()=>{fillProjects();renderList()};
+  fillProjects();
+  const io=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!data&&!loading){load();io.disconnect()}},{rootMargin:'400px'});io.observe($('comentarios'));
+})();
+
+if(window.CM_LANG)CM_LANG();
 </script>
 </body>
 </html>

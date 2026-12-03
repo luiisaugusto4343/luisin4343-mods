@@ -1,0 +1,442 @@
+[
+ {
+  "p": "bounty-hunter",
+  "loader": "forge",
+  "mc": "1.19.2",
+  "ver": "1.1.0",
+  "file": "bounty-hunter-1.1.0-forge-mc1.19.2.jar",
+  "size": 23763,
+  "orig": "bounty-hunter-1.1.0 1.19.2.jar",
+  "tag": "bounty-hunter-v1.1.0"
+ },
+ {
+  "p": "bounty-hunter",
+  "loader": "forge",
+  "mc": "1.20.1",
+  "ver": "1.1.0",
+  "file": "bounty-hunter-1.1.0-forge-mc1.20.1.jar",
+  "size": 23884,
+  "orig": "bounty-hunter-1.1.0 1.20.1.jar",
+  "tag": "bounty-hunter-v1.1.0"
+ },
+ {
+  "p": "bounty-hunter",
+  "loader": "fabric",
+  "mc": "26.1.2",
+  "ver": "1.1.0",
+  "file": "bounty-hunter-1.1.0-fabric-mc26.1.2.jar",
+  "size": 25148,
+  "orig": "bounty-hunter-1.1.0 26.1.2 fabric.jar",
+  "tag": "bounty-hunter-v1.1.0"
+ },
+ {
+  "p": "bounty-hunter",
+  "loader": "neoforge",
+  "mc": "26.1.2",
+  "ver": "1.1.0",
+  "file": "bounty-hunter-1.1.0-neoforge-mc26.1.2.jar",
+  "size": 23327,
+  "orig": "bounty-hunter-1.1.0 26.1.2 neoforge.jar",
+  "tag": "bounty-hunter-v1.1.0"
+ },
+ {
+  "p": "bounty-hunter",
+  "loader": "fabric",
+  "mc": "26.2",
+  "ver": "1.1.0",
+  "file": "bounty-hunter-1.1.0-fabric-mc26.2.jar",
+  "size": 23326,
+  "orig": "bounty-hunter-1.1.0-mc26.2-fabric.jar",
+  "tag": "bounty-hunter-v1.1.0"
+ },
+ {
+  "p": "capivaracraft",
+  "loader": "fabric",
+  "mc": "1.21.1",
+  "ver": "1.0.0-beta.13",
+  "file": "capivaracraft-1.0.0-beta.13-fabric-mc1.21.1.jar",
+  "size": 53612,
+  "orig": "CapivaraCraft 1.21.1 fabric.jar",
+  "tag": "capivaracraft-v1.0.0-beta.13"
+ },
+ {
+  "p": "capivaracraft",
+  "loader": "fabric",
+  "mc": "26.2",
+  "ver": "1.0.0-beta.13",
+  "file": "capivaracraft-1.0.0-beta.13-fabric-mc26.2.jar",
+  "size": 58545,
+  "orig": "CapivaraCraft 26.2 Fabric.jar",
+  "tag": "capivaracraft-v1.0.0-beta.13"
+ },
+ {
+  "p": "capivaracraft",
+  "loader": "fabric",
+  "mc": "26.3",
+  "ver": "1.0.0-beta.13",
+  "file": "capivaracraft-1.0.0-beta.13-fabric-mc26.3.jar",
+  "size": 58269,
+  "orig": "CapivaraCraft 26.3 fabric.jar",
+  "tag": "capivaracraft-v1.0.0-beta.13"
+ },
+ {
+  "p": "entresonho",
+  "loader": "fabric",
+  "mc": "26.2",
+  "ver": "0.9.1",
+  "file": "entresonho-0.9.1-fabric-mc26.2.jar",
+  "size": 2559022,
+  "orig": "Entresonho-Fabric-26.2-v0.9.1.jar",
+  "tag": "entresonho-v0.9.1"
+ },
+ {
+  "p": "more-pickaxes",
+  "loader": "fabric",
+  "mc": "26.1.2",
+  "ver": "1.0.0",
+  "file": "more-pickaxes-1.0.0-fabric-mc26.1.2.jar",
+  "size": 8589870,
+  "orig": "more_pickaxes-1.0.0-fabric-26.1.2.jar",
+  "tag": "more-pickaxes-v1.0.0"
+ },
+ {
+  "p": "more-pickaxes",
+  "loader": "fabric",
+  "mc": "26.2",
+  "ver": "1.0.0",
+  "file": "more-pickaxes-1.0.0-fabric-mc26.2.jar",
+  "size": 8592569,
+  "orig": "more_pickaxes-1.0.0-fabric-26.2.jar",
+  "tag": "more-pickaxes-v1.0.0"
+ },
+ {
+  "p": "more-pickaxes",
+  "loader": "forge",
+  "mc": "1.19.4",
+  "ver": "1.0.0",
+  "file": "more-pickaxes-1.0.0-forge-mc1.19.4.jar",
+  "size": 9191028,
+  "orig": "more_pickaxes-1.0.0-forge-1.19.4.jar",
+  "tag": "more-pickaxes-v1.0.0"
+ },
+ {
+  "p": "more-pickaxes",
+  "loader": "forge",
+  "mc": "1.20.1",
+  "ver": "1.0.0",
+  "file": "more-pickaxes-1.0.0-forge-mc1.20.1.jar",
+  "size": 9191222,
+  "orig": "more_pickaxes-1.0.0-forge-1.20.1.jar",
+  "tag": "more-pickaxes-v1.0.0"
+ },
+ {
+  "p": "more-pickaxes",
+  "loader": "neoforge",
+  "mc": "1.21.1",
+  "ver": "1.0.0",
+  "file": "more-pickaxes-1.0.0-neoforge-mc1.21.1.jar",
+  "size": 8563112,
+  "orig": "more_pickaxes-1.0.0-neoforge-1.21.1.jar",
+  "tag": "more-pickaxes-v1.0.0"
+ },
+ {
+  "p": "more-pickaxes",
+  "loader": "neoforge",
+  "mc": "26.1.2",
+  "ver": "1.0.0",
+  "file": "more-pickaxes-1.0.0-neoforge-mc26.1.2.jar",
+  "size": 8560306,
+  "orig": "more_pickaxes-1.0.0-neoforge-26.1.2.jar",
+  "tag": "more-pickaxes-v1.0.0"
+ },
+ {
+  "p": "more-pickaxes",
+  "loader": "neoforge",
+  "mc": "26.2",
+  "ver": "1.0.0",
+  "file": "more-pickaxes-1.0.0-neoforge-mc26.2.jar",
+  "size": 8560305,
+  "orig": "more_pickaxes-1.0.0-neoforge-26.2.jar",
+  "tag": "more-pickaxes-v1.0.0"
+ },
+ {
+  "p": "novos-minerios",
+  "loader": "fabric",
+  "mc": "1.21.11",
+  "ver": "1.1.1",
+  "file": "novos-minerios-1.1.1-fabric-mc1.21.11.jar",
+  "size": 1423239,
+  "orig": "novos-minerios-1.1.1+1.21.11.jar",
+  "tag": "novos-minerios-v1.1.1"
+ },
+ {
+  "p": "novos-minerios",
+  "loader": "fabric",
+  "mc": "1.21.8",
+  "ver": "1.1.1",
+  "file": "novos-minerios-1.1.1-fabric-mc1.21.8.jar",
+  "size": 1423257,
+  "orig": "novos-minerios-1.1.1+1.21.8.jar",
+  "tag": "novos-minerios-v1.1.1"
+ },
+ {
+  "p": "novos-minerios",
+  "loader": "fabric",
+  "mc": "26.1.2",
+  "ver": "1.1.1",
+  "file": "novos-minerios-1.1.1-fabric-mc26.1.2.jar",
+  "size": 1432243,
+  "orig": "novos-minerios-1.1.1+26.1.2.jar",
+  "tag": "novos-minerios-v1.1.1"
+ },
+ {
+  "p": "novos-minerios",
+  "loader": "fabric",
+  "mc": "26.2",
+  "ver": "1.1.1",
+  "file": "novos-minerios-1.1.1-fabric-mc26.2.jar",
+  "size": 97155,
+  "orig": "novos-minerios-1.1.1+26.2.jar",
+  "tag": "novos-minerios-v1.1.1"
+ },
+ {
+  "p": "pode-quebrar",
+  "loader": "fabric",
+  "mc": "26.2",
+  "ver": "1.0.3",
+  "file": "pode-quebrar-1.0.3-fabric-mc26.2.jar",
+  "size": 14957,
+  "orig": "pode-quebrar-1.0.3+26.2.jar",
+  "tag": "pode-quebrar-v1.0.4"
+ },
+ {
+  "p": "pode-quebrar",
+  "loader": "fabric",
+  "mc": "1.21.11",
+  "ver": "1.0.4",
+  "file": "pode-quebrar-1.0.4-fabric-mc1.21.11.jar",
+  "size": 38065,
+  "orig": "pode-quebrar-1.0.4+1.21.11.jar",
+  "tag": "pode-quebrar-v1.0.4"
+ },
+ {
+  "p": "pode-quebrar",
+  "loader": "fabric",
+  "mc": "26.1.2",
+  "ver": "1.0.4",
+  "file": "pode-quebrar-1.0.4-fabric-mc26.1.2.jar",
+  "size": 38493,
+  "orig": "pode-quebrar-1.0.4+26.1.2.jar",
+  "tag": "pode-quebrar-v1.0.4"
+ },
+ {
+  "p": "pode-quebrar",
+  "loader": "neoforge",
+  "mc": "26.1.2",
+  "ver": "1.0.0",
+  "file": "pode-quebrar-1.0.0-neoforge-mc26.1.2.jar",
+  "size": 37884,
+  "orig": "pode-quebrar-neoforge-26.1.2.jar",
+  "tag": "pode-quebrar-v1.0.4"
+ },
+ {
+  "p": "pode-quebrar",
+  "loader": "neoforge",
+  "mc": "26.2",
+  "ver": "1.0.0",
+  "file": "pode-quebrar-1.0.0-neoforge-mc26.2.jar",
+  "size": 37915,
+  "orig": "pode-quebrar-neoforge-26.2.jar",
+  "tag": "pode-quebrar-v1.0.4"
+ },
+ {
+  "p": "pvp-training",
+  "loader": "fabric",
+  "mc": "1.21.11",
+  "ver": "3.4.2",
+  "file": "pvp-training-3.4.2-fabric-mc1.21.11.jar",
+  "size": 14198,
+  "orig": "pvptraining-fabric-1.21.11-v3.4.2.jar",
+  "tag": "pvp-training-v3.4.2"
+ },
+ {
+  "p": "pvp-training",
+  "loader": "fabric",
+  "mc": "26.1.2",
+  "ver": "3.4.2",
+  "file": "pvp-training-3.4.2-fabric-mc26.1.2.jar",
+  "size": 14498,
+  "orig": "pvptraining-fabric-26.1.2-v3.4.2.jar",
+  "tag": "pvp-training-v3.4.2"
+ },
+ {
+  "p": "pvp-training",
+  "loader": "fabric",
+  "mc": "26.2",
+  "ver": "3.4.2",
+  "file": "pvp-training-3.4.2-fabric-mc26.2.jar",
+  "size": 14506,
+  "orig": "pvptraining-fabric-26.2-v3.4.2.jar",
+  "tag": "pvp-training-v3.4.2"
+ },
+ {
+  "p": "pvp-training",
+  "loader": "forge",
+  "mc": "1.19.2",
+  "ver": "3.4.2",
+  "file": "pvp-training-3.4.2-forge-mc1.19.2.jar",
+  "size": 12719,
+  "orig": "pvptraining-forge-1.19.2-v3.4.2.jar",
+  "tag": "pvp-training-v3.4.2"
+ },
+ {
+  "p": "pvp-training",
+  "loader": "forge",
+  "mc": "1.20.1",
+  "ver": "3.4.2",
+  "file": "pvp-training-3.4.2-forge-mc1.20.1.jar",
+  "size": 13298,
+  "orig": "pvptraining-forge-1.20.1-v3.4.2.jar",
+  "tag": "pvp-training-v3.4.2"
+ },
+ {
+  "p": "pvp-training",
+  "loader": "forge",
+  "mc": "1.21.11",
+  "ver": "3.4.2",
+  "file": "pvp-training-3.4.2-forge-mc1.21.11.jar",
+  "size": 13427,
+  "orig": "pvptraining-forge-1.21.11-v3.4.2.jar",
+  "tag": "pvp-training-v3.4.2"
+ },
+ {
+  "p": "pvp-training",
+  "loader": "neoforge",
+  "mc": "1.21.11",
+  "ver": "3.4.2",
+  "file": "pvp-training-3.4.2-neoforge-mc1.21.11.jar",
+  "size": 13664,
+  "orig": "pvptraining-neoforge-1.21.11-v3.4.2.jar",
+  "tag": "pvp-training-v3.4.2"
+ },
+ {
+  "p": "pvp-training",
+  "loader": "neoforge",
+  "mc": "26.1.2",
+  "ver": "3.4.2",
+  "file": "pvp-training-3.4.2-neoforge-mc26.1.2.jar",
+  "size": 14405,
+  "orig": "pvptraining-neoforge-26.1.2-v3.4.2.jar",
+  "tag": "pvp-training-v3.4.2"
+ },
+ {
+  "p": "pvp-training",
+  "loader": "neoforge",
+  "mc": "26.2",
+  "ver": "3.4.2",
+  "file": "pvp-training-3.4.2-neoforge-mc26.2.jar",
+  "size": 14416,
+  "orig": "pvptraining-neoforge-26.2-v3.4.2.jar",
+  "tag": "pvp-training-v3.4.2"
+ },
+ {
+  "p": "someone-is-watching",
+  "loader": "fabric",
+  "mc": "1.20.1",
+  "ver": "1.0.1",
+  "file": "someone-is-watching-1.0.1-fabric-mc1.20.1.jar",
+  "size": 480229,
+  "orig": "Someone-Is-Watching-1.0.1-fabric-1.20.1.jar",
+  "tag": "someone-is-watching-v1.0.1"
+ },
+ {
+  "p": "villagers-customized",
+  "loader": "forge",
+  "mc": "1.19.4",
+  "ver": "1.0.0",
+  "file": "villagers-customized-1.0.0-forge-mc1.19.4.jar",
+  "size": 764129,
+  "orig": "villagers_new_forgee-1.0.0-forge-1.19.4.jar",
+  "tag": "villagers-customized-v1.0.0"
+ },
+ {
+  "p": "villagers-customized",
+  "loader": "fabric",
+  "mc": "1.21.1",
+  "ver": "1.0.0",
+  "file": "villagers-customized-1.0.0-fabric-mc1.21.1.jar",
+  "size": 67292,
+  "orig": "villagers_news-1.0.0-fabric-1.21.1.jar",
+  "tag": "villagers-customized-v1.0.0"
+ },
+ {
+  "p": "villagers-customized",
+  "loader": "fabric",
+  "mc": "1.21.11",
+  "ver": "1.0.0",
+  "file": "villagers-customized-1.0.0-fabric-mc1.21.11.jar",
+  "size": 171666,
+  "orig": "villagers_news-1.0.0-fabric-1.21.11.jar",
+  "tag": "villagers-customized-v1.0.0"
+ },
+ {
+  "p": "villagers-customized",
+  "loader": "fabric",
+  "mc": "26.1.2",
+  "ver": "1.0.0",
+  "file": "villagers-customized-1.0.0-fabric-mc26.1.2.jar",
+  "size": 176273,
+  "orig": "villagers_news-1.0.0-fabric-26.1.2.jar",
+  "tag": "villagers-customized-v1.0.0"
+ },
+ {
+  "p": "villagers-customized",
+  "loader": "fabric",
+  "mc": "26.2",
+  "ver": "1.0.0",
+  "file": "villagers-customized-1.0.0-fabric-mc26.2.jar",
+  "size": 174057,
+  "orig": "villagers_news-1.0.0-fabric-26.2.jar",
+  "tag": "villagers-customized-v1.0.0"
+ },
+ {
+  "p": "villagers-customized",
+  "loader": "forge",
+  "mc": "1.20.1",
+  "ver": "1.0.0",
+  "file": "villagers-customized-1.0.0-forge-mc1.20.1.jar",
+  "size": 764274,
+  "orig": "villagers_news_forge-1.0.0-forge-1.20.1.jar",
+  "tag": "villagers-customized-v1.0.0"
+ },
+ {
+  "p": "villagers-customized",
+  "loader": "neoforge",
+  "mc": "26.1.2",
+  "ver": "1.0.0",
+  "file": "villagers-customized-1.0.0-neoforge-mc26.1.2.jar",
+  "size": 156280,
+  "orig": "villagers_news_neoforge-1.0.0-neoforge-26.1.2.jar",
+  "tag": "villagers-customized-v1.0.0"
+ },
+ {
+  "p": "villagers-customized",
+  "loader": "neoforge",
+  "mc": "1.21.1",
+  "ver": "1.0.0",
+  "file": "villagers-customized-1.0.0-neoforge-mc1.21.1.jar",
+  "size": 134568,
+  "orig": "villagers_news_neoforge_-1.0.0-neoforge-1.21.1.jar",
+  "tag": "villagers-customized-v1.0.0"
+ },
+ {
+  "p": "villagers-customized",
+  "loader": "neoforge",
+  "mc": "26.2",
+  "ver": "1.0.0",
+  "file": "villagers-customized-1.0.0-neoforge-mc26.2.jar",
+  "size": 156551,
+  "orig": "villagers_news_neoforgee-1.0.0-neoforge-26.2.jar",
+  "tag": "villagers-customized-v1.0.0"
+ }
+]

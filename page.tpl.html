@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>{{NAME}} — Luisin4343</title>
+<meta name="description" content="{{DESC}}">
+<link rel="icon" href="../../img/luisin.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+{{CSS}}
+:root{--acc:{{ACCENT}}}
+</style>
+</head>
+<body>
+<div class="bg-fx"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
+
+<nav><div class="bar"><div class="inner">
+  <a href="../../" class="brand" title="Luisin4343"><span class="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>{{THUMB}}<span class="nm">{{NAME}}</span></a>
+  <div class="tabs"><a href="#top" data-t="overview">Resumo</a><a href="#recursos" data-t="features">Recursos</a><a href="#download" data-t="download">Download</a><a href="#instalar" data-t="install">Instalação</a></div>
+  <div class="navr">
+    <button class="langbtn" id="langbtn" aria-label="Idioma / Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><b>PT</b></button>
+    <a href="#download" class="btn btn-primary btn-sm" data-t="dl">Baixar</a>
+  </div>
+</div></div></nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="chip"><b>v{{VER}}</b><span class="live"></span><span data-t="tag">{{TAG}}</span></span>{{BETA}}
+      <span class="kicker">{{NAME}}</span>
+      <h1 data-t="h" data-html>{{H}}</h1>
+      <p class="lead" data-t="lead">{{LEAD}}</p>
+      <div class="hero-cta">
+        <a href="#download" class="btn btn-primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg><span data-t="dlFree">Baixar grátis</span></a>
+        <a href="#instalar" class="btn btn-ghost" data-t="how">Como instalar</a>
+      </div>
+      <div class="trust">{{LOADER_CHIPS}}<span class="lchip mc">MC {{MCRANGE}}</span></div>
+    </div>
+    <div class="stage">
+      <div class="frame">{{ART}}</div>
+      <div class="toast t1"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg></span><div>{{NAME}}<small>v{{VER}} · {{LOADERS_TXT}}</small></div></div>
+    </div>
+  </div>
+  <div class="wrap stw"><div class="stats">{{STATS}}</div></div>
+</header>
+
+<section id="recursos">
+  <div class="wrap">
+    <div class="shead"><div class="eyebrow" data-t="features">Recursos</div><h2 data-t="featTitle">O que tem no mod</h2></div>
+    <div class="feats">{{FEATS}}</div>
+    {{EXTRA}}
+  </div>
+</section>
+
+<section id="download">
+  <div class="wrap">
+    <div class="shead"><div class="eyebrow" data-t="download">Download</div><h2 data-t="dlTitle">Escolha sua versão</h2><p data-t="dlSub">Pegue o arquivo do seu loader e da sua versão do Minecraft.</p></div>
+    <div class="ltabs" id="ltabs">{{TABS}}</div>
+    {{PANELS}}
+  </div>
+</section>
+
+<section id="instalar">
+  <div class="wrap">
+    <div class="shead"><div class="eyebrow" data-t="install">Instalação</div><h2 data-t="installTitle">Como instalar</h2></div>
+    <div class="ltabs" id="itabs">{{ITABS}}</div>
+    {{STEPS}}
+
+    <div class="cta">
+      <h2 style="font-size:clamp(26px,3.4vw,36px)">{{NAME}}</h2>
+      <p data-t="likeIt">Curtiu? Deixa um comentário na página do Luisin4343!</p>
+      <div class="row">
+        <a class="btn btn-primary" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg><span data-t="dl">Baixar</span></a>
+        <a class="btn btn-ghost" href="../../#comentarios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span data-t="comment">Comentar</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="shead" style="display:flex;justify-content:space-between;align-items:flex-end;max-width:none;gap:16px;flex-wrap:wrap"><h2 data-t="other" style="margin:0">Outros mods</h2><a class="btn btn-ghost btn-sm" href="../../#projetos" data-t="seeAll">Ver todos os mods</a></div>
+    <div class="others">{{OTHERS}}</div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© 2026 <a href="../../">Luisin4343</a></span><span data-t="disclaimer">Mod feito por fã.</span></div></footer>
+
+<div class="langpick" id="langpick" role="dialog" aria-modal="true">
+  <div class="lbox">
+    <img class="lthumb" src="../../img/luisin.jpg" alt="">
+    <h2>{{NAME}}</h2>
+    <p>Escolha o idioma · Choose your language · Elige tu idioma</p>
+    <div class="lopts">
+      <button class="lopt" data-lang="pt"><span class="lcode">PT</span><span><strong>Português</strong><small>Bem-vindo!</small></span></button>
+      <button class="lopt" data-lang="en"><span class="lcode">EN</span><span><strong>English</strong><small>Welcome!</small></span></button>
+      <button class="lopt" data-lang="es"><span class="lcode">ES</span><span><strong>Español</strong><small>¡Bienvenido!</small></span></button>
+    </div>
+  </div>
+</div>
+
+<script>
+const D={{DICT}};
+const HTML_KEYS={{HTMLKEYS}};
+const FILES_WORD={pt:'arquivos',en:'files',es:'archivos'};
+// guarda o texto em português de cada elemento
+document.querySelectorAll('[data-t]').forEach(el=>el._pt=el.innerHTML);
+function setLang(l,save){
+  if(!['pt','en','es'].includes(l))l='pt';
+  document.querySelectorAll('[data-t]').forEach(el=>{
+    const k=el.dataset.t;
+    if(k==='files'){el.textContent=FILES_WORD[l];return}
+    const v=D[k]&&D[k][l];
+    if(v==null){return}
+    if(l==='pt'){el.innerHTML=el._pt;return}
+    if(HTML_KEYS.includes(k)||el.hasAttribute('data-html'))el.innerHTML=v;else el.textContent=v;
+  });
+  if(D.xchips){const box=document.getElementById('xchips');if(box)box.innerHTML=D.xchips[l].map((c,i)=>`<span class="xchip"><i>${String(i+1).padStart(2,'0')}</i>${c.replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]))}</span>`).join('')}
+  Object.keys(D).filter(k=>k.startsWith('st_')).forEach(k=>{const ol=document.getElementById(k);if(ol)ol.innerHTML=D[k][l].map((s,i)=>`<li><span class="n">${String(i+1).padStart(2,'0')}</span><p>${s}</p></li>`).join('')});
+  document.documentElement.lang={pt:'pt-BR',en:'en',es:'es'}[l];
+  document.getElementById('langbtn').querySelector('b').textContent=l.toUpperCase();
+  document.querySelectorAll('.lopt').forEach(o=>o.classList.toggle('cur',o.dataset.lang===l));
+  if(save){try{localStorage.setItem('luisin-lang',l)}catch(e){}}
+}
+const picker=document.getElementById('langpick');
+document.querySelectorAll('.lopt').forEach(o=>o.onclick=()=>{setLang(o.dataset.lang,true);picker.classList.remove('open')});
+document.getElementById('langbtn').onclick=()=>picker.classList.add('open');
+picker.addEventListener('click',e=>{if(e.target===picker)picker.classList.remove('open')});
+addEventListener('keydown',e=>{if(e.key==='Escape')picker.classList.remove('open')});
+let saved=null;try{saved=localStorage.getItem('luisin-lang')}catch(e){}
+if(saved)setLang(saved,false);else{const g=(navigator.language||'pt').slice(0,2);setLang(['pt','en','es'].includes(g)?g:'pt',false);picker.classList.add('open')}
+
+// abas de loader (download e instalação andam juntas)
+function pickLoader(l){
+  document.querySelectorAll('.ltab,.itab').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+  document.querySelectorAll('.lpanel,.ipanel').forEach(p=>p.classList.toggle('on',p.dataset.l===l));
+}
+document.querySelectorAll('.ltab,.itab').forEach(b=>b.onclick=()=>pickLoader(b.dataset.l));
+</script>
+</body>
+</html>

@@ -13,7 +13,7 @@ Os arquivos `.jar` ficam na página de [Releases](https://github.com/luiisaugust
 | Bounty Hunter | Fabric, Forge, NeoForge |
 | More Pickaxes | Fabric, Forge, NeoForge |
 | Pode Quebrar? | Fabric, NeoForge |
-| Villagers News | Fabric, Forge, NeoForge |
+| Villagers Customized | Fabric, Forge, NeoForge |
 | CapivaraCraft | Fabric |
 
 Co-op Local tem repositório próprio: https://github.com/luiisaugusto4343/coop-local
