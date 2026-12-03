@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Luisin4343 — Mods de Minecraft</title>
+<meta name="description" content="Luisin4343: criador de mods de Minecraft. Co-op Local, Entresonho, Novos Minérios, PvP Training e muito mais para Fabric, Forge e NeoForge.">
+<link rel="icon" href="img/luisin.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05070d;--glass:rgba(255,255,255,.035);--glass-2:rgba(255,255,255,.06);
+  --line:rgba(255,255,255,.08);--line-2:rgba(255,255,255,.14);
+  --text:#e8edf7;--muted:#8b95ad;--dim:#5b6480;
+  --g:#4ade80;--c:#22d3ee;--v:#a78bfa;--a:#fbbf24;--p:#f472b6;
+  --fabric:#dbb68a;--forge:#7aa2ff;--neoforge:#ff8a4c;
+  --grad:linear-gradient(100deg,#4ade80 0%,#22d3ee 45%,#a78bfa 100%);
+  --r:18px;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace;--head:"Space Grotesk",Inter,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px;position:relative}
+.gtext{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bg-fx{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.bg-fx::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 75%);opacity:.55}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.42;animation:float 18s ease-in-out infinite}
+.orb.o1{width:520px;height:520px;background:#16a34a;top:-180px;left:-120px}
+.orb.o2{width:480px;height:480px;background:#0891b2;top:-120px;right:-140px;animation-delay:-6s}
+.orb.o3{width:420px;height:420px;background:#7c3aed;top:60%;left:55%;opacity:.2;animation-delay:-12s}
+@keyframes float{50%{transform:translate(40px,30px)}}
+
+/* NAV */
+nav{position:fixed;top:14px;left:0;right:0;z-index:50}
+nav .bar{max-width:1180px;margin:0 auto;padding:0 24px}
+nav .inner{display:flex;align-items:center;justify-content:space-between;gap:14px;height:58px;padding:0 10px 0 12px;border-radius:16px;background:rgba(8,11,20,.62);backdrop-filter:blur(18px) saturate(140%);border:1px solid var(--line);box-shadow:0 10px 40px -20px rgba(0,0,0,.8)}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--head);font-weight:700;font-size:18px;white-space:nowrap}
+.brand img{width:34px;height:34px;border-radius:10px;object-fit:cover;border:1px solid var(--line-2)}
+.links{display:flex;gap:4px}
+.links a{padding:8px 14px;border-radius:10px;font-size:14px;font-weight:600;color:var(--muted);transition:.2s}
+.links a:hover{color:var(--text);background:var(--glass-2)}
+.langbtn{display:flex;align-items:center;gap:7px;height:40px;padding:0 12px;border-radius:10px;background:var(--glass-2);border:1px solid var(--line-2);color:var(--muted);cursor:pointer;font:600 13px var(--mono)}
+.langbtn:hover{color:var(--text);border-color:rgba(34,211,238,.5)}
+.langbtn svg{width:16px;height:16px;color:var(--c)}
+.langbtn b{color:var(--text)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:600;font-size:15px;border:0;cursor:pointer;border-radius:12px;padding:13px 22px;transition:transform .2s,box-shadow .2s,background .2s;white-space:nowrap}
+.btn svg{width:18px;height:18px}
+.btn-primary{color:#04120a;background:linear-gradient(100deg,#4ade80,#22d3ee);box-shadow:0 0 0 1px rgba(255,255,255,.15) inset,0 10px 40px -8px rgba(34,211,238,.55)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(255,255,255,.25) inset,0 16px 50px -8px rgba(34,211,238,.75)}
+.btn-ghost{color:var(--text);background:var(--glass-2);border:1px solid var(--line-2)}
+.btn-ghost:hover{background:rgba(255,255,255,.1);transform:translateY(-2px)}
+.btn-sm{padding:9px 15px;font-size:14px;border-radius:10px}
+
+/* PERFIL */
+.profile{padding:150px 0 40px}
+.profile .wrap{display:grid;grid-template-columns:300px 1fr;gap:56px;align-items:center}
+.avatar{position:relative;width:300px;height:300px}
+.avatar::before{content:"";position:absolute;inset:-4px;border-radius:44px;background:conic-gradient(from 0deg,#4ade80,#22d3ee,#a78bfa,#f472b6,#4ade80);animation:spin 8s linear infinite;filter:blur(.5px)}
+.avatar::after{content:"";position:absolute;inset:-30px;border-radius:60px;background:conic-gradient(from 0deg,#4ade80,#22d3ee,#a78bfa,#f472b6,#4ade80);filter:blur(50px);opacity:.35;animation:spin 8s linear infinite;z-index:-1}
+@keyframes spin{to{transform:rotate(360deg)}}
+.avatar img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;border-radius:40px;border:6px solid var(--bg)}
+.avatar .online{position:absolute;z-index:2;right:14px;bottom:14px;display:flex;align-items:center;gap:8px;font:600 12px var(--mono);padding:7px 12px;border-radius:99px;background:rgba(8,11,20,.85);border:1px solid var(--line-2);backdrop-filter:blur(8px)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--g);box-shadow:0 0 12px var(--g);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.chip{display:inline-flex;align-items:center;gap:9px;font:12px var(--mono);padding:7px 14px;border-radius:99px;background:var(--glass-2);border:1px solid var(--line-2);color:var(--muted)}
+h1{font-family:var(--head);font-size:clamp(42px,6vw,72px);line-height:1;letter-spacing:-.045em;font-weight:700;margin:20px 0 20px}
+.bio{font-size:17.5px;color:var(--muted);max-width:620px;display:grid;gap:12px}
+.bio strong{color:var(--text);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 0}
+.profile .wrap.stwrap{display:block}
+.stats{margin-top:50px;display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:var(--r);background:var(--glass);backdrop-filter:blur(10px);overflow:hidden}
+.stat{padding:24px 26px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat strong{display:block;font-family:var(--head);font-size:34px;font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.stat span{font-size:13px;color:var(--muted)}
+
+/* PROJETOS */
+section{padding:90px 0;scroll-margin-top:60px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:12px var(--mono);color:var(--c);letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+.eyebrow::before{content:"";width:18px;height:1px;background:var(--c)}
+h2{font-family:var(--head);font-size:clamp(32px,4.4vw,50px);line-height:1.05;letter-spacing:-.035em;font-weight:700;margin-bottom:14px}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:30px}
+.sec-head p{color:var(--muted);font-size:17px;max-width:520px}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:26px}
+.search{flex:1;min-width:220px;position:relative}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--dim)}
+.search input{width:100%;font:15px Inter,sans-serif;color:var(--text);background:rgba(0,0,0,.35);border:1px solid var(--line-2);border-radius:12px;padding:12px 14px 12px 42px;outline:none}
+.search input:focus{border-color:var(--c);box-shadow:0 0 0 3px rgba(34,211,238,.15)}
+.filters{display:flex;gap:6px;padding:4px;border-radius:12px;background:rgba(0,0,0,.35);border:1px solid var(--line)}
+.filters button{background:none;border:0;color:var(--muted);font-weight:600;font-size:14px;padding:8px 14px;border-radius:9px;cursor:pointer;display:flex;align-items:center;gap:7px}
+.filters button i{width:8px;height:8px;border-radius:2px}
+.filters button.on{color:var(--text);background:var(--glass-2);box-shadow:inset 0 0 0 1px var(--line-2)}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{position:relative;background:var(--glass);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:border-color .3s,transform .3s,box-shadow .3s}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,-20%),rgba(34,211,238,.10),transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none;z-index:2}
+.card:hover{border-color:var(--line-2);transform:translateY(-4px);box-shadow:0 30px 60px -30px rgba(0,0,0,.9)}
+.card:hover::before{opacity:1}
+.card.featured{grid-column:span 2;flex-direction:row}
+.card.featured .banner{width:46%;height:auto;min-height:100%}
+.banner{position:relative;height:190px;overflow:hidden;display:grid;place-items:center;flex:none}
+.banner img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.banner img.pix{width:128px;height:128px;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 12px 24px rgba(0,0,0,.6))}
+.banner img.cover-contain{width:170px;height:170px;object-fit:contain;filter:drop-shadow(0 12px 30px rgba(0,0,0,.6))}
+.card:hover .banner img{transform:scale(1.06)}
+.banner::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(5,7,13,.65))}
+.badge{position:absolute;top:12px;left:12px;z-index:1;font:600 10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:99px;color:#04120a;background:var(--g);box-shadow:0 0 20px rgba(74,222,128,.5)}
+.badge.beta{background:var(--a)}
+.body{padding:22px 22px 20px;display:flex;flex-direction:column;gap:12px;flex:1}
+.body h3{font-family:var(--head);font-size:22px;letter-spacing:-.02em;line-height:1.15}
+.body h3 small{display:block;font:500 12px var(--mono);color:var(--dim);letter-spacing:0;margin-top:4px}
+.body p{color:var(--muted);font-size:14.5px}
+.feats{list-style:none;display:grid;gap:5px;font-size:13.5px;color:var(--muted)}
+.feats li{display:flex;gap:8px}.feats li::before{content:"▸";color:var(--c)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font:600 11px var(--mono);padding:4px 9px;border-radius:7px;border:1px solid}
+.tag.fabric{color:var(--fabric);border-color:rgba(219,182,138,.35);background:rgba(219,182,138,.08)}
+.tag.forge{color:var(--forge);border-color:rgba(122,162,255,.35);background:rgba(122,162,255,.08)}
+.tag.neoforge{color:var(--neoforge);border-color:rgba(255,138,76,.35);background:rgba(255,138,76,.08)}
+.tag.mc{color:var(--muted);border-color:var(--line-2);background:rgba(0,0,0,.25)}
+.actions{margin-top:auto;padding-top:6px;display:flex;gap:10px}
+.actions .btn{flex:1}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:50px}
+
+/* MODAL */
+.modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(3,5,10,.75);backdrop-filter:blur(14px)}
+.modal.open{display:flex;animation:fade .25s}
+@keyframes fade{from{opacity:0}}
+.mbox{width:100%;max-width:620px;max-height:88vh;overflow-y:auto;overflow-x:hidden;border-radius:22px;background:#0a0e18;border:1px solid var(--line-2);box-shadow:0 40px 100px -30px rgba(0,0,0,.9),0 0 80px -30px rgba(34,211,238,.4);animation:pop .35s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes pop{from{transform:scale(.95) translateY(10px);opacity:0}}
+.mhead{display:flex;align-items:center;gap:16px;padding:22px 24px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#0a0e18;z-index:1}
+.mhead img,.mhead .mi{width:52px;height:52px;border-radius:12px;object-fit:cover;image-rendering:pixelated;background:rgba(0,0,0,.4);flex:none}
+.mhead h3{font-family:var(--head);font-size:22px;line-height:1.1}
+.mhead small{color:var(--muted);font-size:13px}
+.x{margin-left:auto;width:38px;height:38px;border-radius:10px;border:1px solid var(--line-2);background:var(--glass-2);color:var(--text);font-size:20px;cursor:pointer;flex:none}
+.mbody{padding:18px 24px 24px;display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.group h4{display:flex;align-items:center;gap:8px;font:600 13px var(--mono);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.frow{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:12px;background:var(--glass);border:1px solid var(--line);margin-bottom:8px}
+.frow .mcv{font:700 15px var(--head);min-width:78px}
+.frow .meta{font:12px var(--mono);color:var(--dim);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.frow .btn{padding:8px 14px;font-size:13px}
+.mnote{font-size:13px;color:var(--muted);padding:12px 14px;border-radius:12px;background:rgba(167,139,250,.08);border:1px solid rgba(167,139,250,.25)}
+
+/* IDIOMA */
+.langpick{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(3,5,10,.75);backdrop-filter:blur(16px)}
+.langpick.open{display:flex;animation:fade .3s}
+.lbox{width:100%;max-width:440px;text-align:center;padding:36px 30px 30px;border-radius:24px;background:radial-gradient(400px 200px at 50% 0%,rgba(34,211,238,.16),transparent 70%),#0a0e18;border:1px solid var(--line-2);animation:pop .4s cubic-bezier(.2,.9,.3,1.2)}
+.lbox img{width:72px;height:72px;border-radius:20px;object-fit:cover;margin-bottom:14px;border:2px solid var(--line-2)}
+.lbox h2{font-size:28px;margin-bottom:6px}
+.lbox>p{color:var(--muted);font-size:14px;margin-bottom:22px}
+.lopts{display:grid;gap:10px}
+.lopt{display:flex;align-items:center;gap:16px;width:100%;padding:13px 16px;border-radius:14px;background:var(--glass);border:1px solid var(--line-2);color:var(--text);cursor:pointer;text-align:left;transition:.2s}
+.lopt:hover,.lopt:focus-visible{background:rgba(34,211,238,.08);border-color:rgba(34,211,238,.5);outline:none}
+.lopt.cur{border-color:var(--g);box-shadow:0 0 0 1px var(--g)}
+.lcode{flex:none;width:42px;height:42px;border-radius:11px;display:grid;place-items:center;font:700 14px var(--mono);color:#04120a;background:linear-gradient(135deg,var(--g),var(--c))}
+.lopt strong{display:block;font-size:16px}.lopt small{color:var(--muted);font-size:13px}
+
+footer{padding:40px 0 60px;color:var(--dim);font-size:13px;border-top:1px solid var(--line);margin-top:40px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+@media (prefers-reduced-motion:reduce){.orb,.avatar::before,.avatar::after,.dot{animation:none}}
+@media (max-width:1020px){
+  .grid{grid-template-columns:1fr 1fr}
+  .card.featured{grid-column:1/-1}
+}
+@media (max-width:860px){
+  .profile .wrap{grid-template-columns:1fr;gap:36px;justify-items:center;text-align:center}
+  .bio{margin:0 auto}.cta{justify-content:center}
+  .avatar{width:220px;height:220px}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .links{display:none}
+  .card.featured{flex-direction:column}
+  .card.featured .banner{width:100%;height:190px;min-height:0}
+}
+@media (max-width:620px){
+  .wrap,nav .bar{padding:0 16px}
+  .grid{grid-template-columns:1fr}
+  .profile{padding-top:120px}
+  .stat{padding:18px}.stat strong{font-size:28px}
+  .filters{width:100%;overflow-x:auto}
+  .frow{flex-wrap:wrap}.frow .meta{flex-basis:100%;order:3}
+}
+</style>
+</head>
+<body>
+<div class="bg-fx"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
+
+<nav><div class="bar"><div class="inner">
+  <a href="#" class="brand"><img src="img/luisin.jpg" alt="">Luisin4343</a>
+  <div class="links"><a href="#sobre" data-t="navAbout">Sobre</a><a href="#projetos" data-t="navProjects">Projetos</a></div>
+  <button class="langbtn" id="langbtn" aria-label="Idioma / Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><b>PT</b></button>
+</div></div></nav>
+
+<header class="profile" id="sobre">
+  <div class="wrap">
+    <div class="avatar">
+      <img src="img/luisin.jpg" alt="Luisin4343">
+      <span class="online"><span class="dot"></span><span data-t="online">criando mods</span></span>
+    </div>
+    <div>
+      <span class="chip">⛏️ <span data-t="chip">Criador de mods de Minecraft</span></span>
+      <h1 data-t="hello" data-html>Oi, eu sou<br><span class="gtext">Luisin4343</span></h1>
+      <div class="bio" data-t="bio" data-html></div>
+      <div class="cta">
+        <a href="#projetos" class="btn btn-primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span data-t="seeProjects">Ver projetos</span></a>
+        <a href="https://github.com/luiisaugusto4343" target="_blank" rel="noopener" class="btn btn-ghost"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.3-1.7-1.3-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap stwrap">
+    <div class="stats">
+      <div class="stat"><strong class="gtext" id="stProj">10</strong><span data-t="stProj">projetos</span></div>
+      <div class="stat"><strong id="stFiles">45</strong><span data-t="stFiles">arquivos para baixar</span></div>
+      <div class="stat"><strong>3</strong><span data-t="stLoaders">loaders: Fabric, Forge, NeoForge</span></div>
+      <div class="stat"><strong>1.19 → 26.3</strong><span data-t="stVers">versões do Minecraft</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="projetos">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow" data-t="projEyebrow">Projetos</div>
+        <h2 data-t="projTitle" data-html>Meus <span class="gtext">mods</span></h2>
+      </div>
+      <p data-t="projSub">Todos gratuitos. Escolha um projeto, clique em baixar e pegue o arquivo da sua versão do Minecraft.</p>
+    </div>
+    <div class="toolbar">
+      <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="q" type="search" data-ph="search" placeholder="Procurar mod..."></label>
+      <div class="filters" id="filters">
+        <button class="on" data-f="all" data-t="all">Todos</button>
+        <button data-f="fabric"><i style="background:var(--fabric)"></i>Fabric</button>
+        <button data-f="forge"><i style="background:var(--forge)"></i>Forge</button>
+        <button data-f="neoforge"><i style="background:var(--neoforge)"></i>NeoForge</button>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<footer><div class="wrap">
+  <span>© 2026 Luisin4343</span>
+  <span data-t="disclaimer">Mods feitos por fãs. Não é um produto oficial do Minecraft nem associado à Mojang ou Microsoft.</span>
+</div></footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="mbox" id="mbox"></div></div>
+
+<div class="langpick" id="langpick" role="dialog" aria-modal="true">
+  <div class="lbox">
+    <img src="img/luisin.jpg" alt="">
+    <h2>Luisin4343</h2>
+    <p>Escolha o idioma · Choose your language · Elige tu idioma</p>
+    <div class="lopts">
+      <button class="lopt" data-lang="pt"><span class="lcode">PT</span><span><strong>Português</strong><small>Bem-vindo!</small></span></button>
+      <button class="lopt" data-lang="en"><span class="lcode">EN</span><span><strong>English</strong><small>Welcome!</small></span></button>
+      <button class="lopt" data-lang="es"><span class="lcode">ES</span><span><strong>Español</strong><small>¡Bienvenido!</small></span></button>
+    </div>
+  </div>
+</div>
+
+<script>
+const DL_BASE = 'https://github.com/luiisaugusto4343/luisin4343-mods/releases/download/';
+const FILES = [{"p":"bounty-hunter","loader":"forge","mc":"1.19.2","ver":"1.1.0","file":"bounty-hunter-1.1.0-forge-mc1.19.2.jar","size":23763,"tag":"bounty-hunter-v1.1.0"},{"p":"bounty-hunter","loader":"forge","mc":"1.20.1","ver":"1.1.0","file":"bounty-hunter-1.1.0-forge-mc1.20.1.jar","size":23884,"tag":"bounty-hunter-v1.1.0"},{"p":"bounty-hunter","loader":"fabric","mc":"26.1.2","ver":"1.1.0","file":"bounty-hunter-1.1.0-fabric-mc26.1.2.jar","size":25148,"tag":"bounty-hunter-v1.1.0"},{"p":"bounty-hunter","loader":"neoforge","mc":"26.1.2","ver":"1.1.0","file":"bounty-hunter-1.1.0-neoforge-mc26.1.2.jar","size":23327,"tag":"bounty-hunter-v1.1.0"},{"p":"bounty-hunter","loader":"fabric","mc":"26.2","ver":"1.1.0","file":"bounty-hunter-1.1.0-fabric-mc26.2.jar","size":23326,"tag":"bounty-hunter-v1.1.0"},{"p":"capivaracraft","loader":"fabric","mc":"1.21.1","ver":"1.0.0-beta.13","file":"capivaracraft-1.0.0-beta.13-fabric-mc1.21.1.jar","size":53612,"tag":"capivaracraft-v1.0.0-beta.13"},{"p":"capivaracraft","loader":"fabric","mc":"26.2","ver":"1.0.0-beta.13","file":"capivaracraft-1.0.0-beta.13-fabric-mc26.2.jar","size":58545,"tag":"capivaracraft-v1.0.0-beta.13"},{"p":"capivaracraft","loader":"fabric","mc":"26.3","ver":"1.0.0-beta.13","file":"capivaracraft-1.0.0-beta.13-fabric-mc26.3.jar","size":58269,"tag":"capivaracraft-v1.0.0-beta.13"},{"p":"entresonho","loader":"fabric","mc":"26.2","ver":"0.9.1","file":"entresonho-0.9.1-fabric-mc26.2.jar","size":2559022,"tag":"entresonho-v0.9.1"},{"p":"more-pickaxes","loader":"fabric","mc":"26.1.2","ver":"1.0.0","file":"more-pickaxes-1.0.0-fabric-mc26.1.2.jar","size":8589870,"tag":"more-pickaxes-v1.0.0"},{"p":"more-pickaxes","loader":"fabric","mc":"26.2","ver":"1.0.0","file":"more-pickaxes-1.0.0-fabric-mc26.2.jar","size":8592569,"tag":"more-pickaxes-v1.0.0"},{"p":"more-pickaxes","loader":"forge","mc":"1.19.4","ver":"1.0.0","file":"more-pickaxes-1.0.0-forge-mc1.19.4.jar","size":9191028,"tag":"more-pickaxes-v1.0.0"},{"p":"more-pickaxes","loader":"forge","mc":"1.20.1","ver":"1.0.0","file":"more-pickaxes-1.0.0-forge-mc1.20.1.jar","size":9191222,"tag":"more-pickaxes-v1.0.0"},{"p":"more-pickaxes","loader":"neoforge","mc":"1.21.1","ver":"1.0.0","file":"more-pickaxes-1.0.0-neoforge-mc1.21.1.jar","size":8563112,"tag":"more-pickaxes-v1.0.0"},{"p":"more-pickaxes","loader":"neoforge","mc":"26.1.2","ver":"1.0.0","file":"more-pickaxes-1.0.0-neoforge-mc26.1.2.jar","size":8560306,"tag":"more-pickaxes-v1.0.0"},{"p":"more-pickaxes","loader":"neoforge","mc":"26.2","ver":"1.0.0","file":"more-pickaxes-1.0.0-neoforge-mc26.2.jar","size":8560305,"tag":"more-pickaxes-v1.0.0"},{"p":"novos-minerios","loader":"fabric","mc":"1.21.11","ver":"1.1.1","file":"novos-minerios-1.1.1-fabric-mc1.21.11.jar","size":1423239,"tag":"novos-minerios-v1.1.1"},{"p":"novos-minerios","loader":"fabric","mc":"1.21.8","ver":"1.1.1","file":"novos-minerios-1.1.1-fabric-mc1.21.8.jar","size":1423257,"tag":"novos-minerios-v1.1.1"},{"p":"novos-minerios","loader":"fabric","mc":"26.1.2","ver":"1.1.1","file":"novos-minerios-1.1.1-fabric-mc26.1.2.jar","size":1432243,"tag":"novos-minerios-v1.1.1"},{"p":"novos-minerios","loader":"fabric","mc":"26.2","ver":"1.1.1","file":"novos-minerios-1.1.1-fabric-mc26.2.jar","size":97155,"tag":"novos-minerios-v1.1.1"},{"p":"pode-quebrar","loader":"fabric","mc":"26.2","ver":"1.0.3","file":"pode-quebrar-1.0.3-fabric-mc26.2.jar","size":14957,"tag":"pode-quebrar-v1.0.4"},{"p":"pode-quebrar","loader":"fabric","mc":"1.21.11","ver":"1.0.4","file":"pode-quebrar-1.0.4-fabric-mc1.21.11.jar","size":38065,"tag":"pode-quebrar-v1.0.4"},{"p":"pode-quebrar","loader":"fabric","mc":"26.1.2","ver":"1.0.4","file":"pode-quebrar-1.0.4-fabric-mc26.1.2.jar","size":38493,"tag":"pode-quebrar-v1.0.4"},{"p":"pode-quebrar","loader":"neoforge","mc":"26.1.2","ver":"1.0.0","file":"pode-quebrar-1.0.0-neoforge-mc26.1.2.jar","size":37884,"tag":"pode-quebrar-v1.0.4"},{"p":"pode-quebrar","loader":"neoforge","mc":"26.2","ver":"1.0.0","file":"pode-quebrar-1.0.0-neoforge-mc26.2.jar","size":37915,"tag":"pode-quebrar-v1.0.4"},{"p":"pvp-training","loader":"fabric","mc":"1.21.11","ver":"3.4.2","file":"pvp-training-3.4.2-fabric-mc1.21.11.jar","size":14198,"tag":"pvp-training-v3.4.2"},{"p":"pvp-training","loader":"fabric","mc":"26.1.2","ver":"3.4.2","file":"pvp-training-3.4.2-fabric-mc26.1.2.jar","size":14498,"tag":"pvp-training-v3.4.2"},{"p":"pvp-training","loader":"fabric","mc":"26.2","ver":"3.4.2","file":"pvp-training-3.4.2-fabric-mc26.2.jar","size":14506,"tag":"pvp-training-v3.4.2"},{"p":"pvp-training","loader":"forge","mc":"1.19.2","ver":"3.4.2","file":"pvp-training-3.4.2-forge-mc1.19.2.jar","size":12719,"tag":"pvp-training-v3.4.2"},{"p":"pvp-training","loader":"forge","mc":"1.20.1","ver":"3.4.2","file":"pvp-training-3.4.2-forge-mc1.20.1.jar","size":13298,"tag":"pvp-training-v3.4.2"},{"p":"pvp-training","loader":"forge","mc":"1.21.11","ver":"3.4.2","file":"pvp-training-3.4.2-forge-mc1.21.11.jar","size":13427,"tag":"pvp-training-v3.4.2"},{"p":"pvp-training","loader":"neoforge","mc":"1.21.11","ver":"3.4.2","file":"pvp-training-3.4.2-neoforge-mc1.21.11.jar","size":13664,"tag":"pvp-training-v3.4.2"},{"p":"pvp-training","loader":"neoforge","mc":"26.1.2","ver":"3.4.2","file":"pvp-training-3.4.2-neoforge-mc26.1.2.jar","size":14405,"tag":"pvp-training-v3.4.2"},{"p":"pvp-training","loader":"neoforge","mc":"26.2","ver":"3.4.2","file":"pvp-training-3.4.2-neoforge-mc26.2.jar","size":14416,"tag":"pvp-training-v3.4.2"},{"p":"someone-is-watching","loader":"fabric","mc":"1.20.1","ver":"1.0.1","file":"someone-is-watching-1.0.1-fabric-mc1.20.1.jar","size":480229,"tag":"someone-is-watching-v1.0.1"},{"p":"villagers-news","loader":"forge","mc":"1.19.4","ver":"1.0.0","file":"villagers-news-1.0.0-forge-mc1.19.4.jar","size":764129,"tag":"villagers-news-v1.0.0"},{"p":"villagers-news","loader":"fabric","mc":"1.21.1","ver":"1.0.0","file":"villagers-news-1.0.0-fabric-mc1.21.1.jar","size":67292,"tag":"villagers-news-v1.0.0"},{"p":"villagers-news","loader":"fabric","mc":"1.21.11","ver":"1.0.0","file":"villagers-news-1.0.0-fabric-mc1.21.11.jar","size":171666,"tag":"villagers-news-v1.0.0"},{"p":"villagers-news","loader":"fabric","mc":"26.1.2","ver":"1.0.0","file":"villagers-news-1.0.0-fabric-mc26.1.2.jar","size":176273,"tag":"villagers-news-v1.0.0"},{"p":"villagers-news","loader":"fabric","mc":"26.2","ver":"1.0.0","file":"villagers-news-1.0.0-fabric-mc26.2.jar","size":174057,"tag":"villagers-news-v1.0.0"},{"p":"villagers-news","loader":"forge","mc":"1.20.1","ver":"1.0.0","file":"villagers-news-1.0.0-forge-mc1.20.1.jar","size":764274,"tag":"villagers-news-v1.0.0"},{"p":"villagers-news","loader":"neoforge","mc":"26.1.2","ver":"1.0.0","file":"villagers-news-1.0.0-neoforge-mc26.1.2.jar","size":156280,"tag":"villagers-news-v1.0.0"},{"p":"villagers-news","loader":"neoforge","mc":"1.21.1","ver":"1.0.0","file":"villagers-news-1.0.0-neoforge-mc1.21.1.jar","size":134568,"tag":"villagers-news-v1.0.0"},{"p":"villagers-news","loader":"neoforge","mc":"26.2","ver":"1.0.0","file":"villagers-news-1.0.0-neoforge-mc26.2.jar","size":156551,"tag":"villagers-news-v1.0.0"}];
+
+const UI = {
+  pt:{navAbout:'Sobre',navProjects:'Projetos',online:'criando mods',chip:'Criador de mods de Minecraft',hello:'Oi, eu sou<br><span class="gtext">Luisin4343</span>',
+    bio:'<p>Amo <strong>Minecraft</strong> e passo meu tempo livre criando mods para ele: de minérios e picaretas novas a dimensões de sonho, terror psicológico, treino de PvP e até um jeito de jogar <strong>co-op no mesmo PC</strong>.</p><p>Faço versões para <strong>Fabric, Forge e NeoForge</strong>, do 1.19 até as versões mais novas. Também mexo com servidores, bots de Discord e sites. Tudo aqui é grátis. Divirta-se! 💚</p>',
+    seeProjects:'Ver projetos',stProj:'projetos',stFiles:'arquivos para baixar',stLoaders:'loaders: Fabric, Forge, NeoForge',stVers:'versões do Minecraft',
+    projEyebrow:'Projetos',projTitle:'Meus <span class="gtext">mods</span>',projSub:'Todos gratuitos. Escolha um projeto, clique em baixar e pegue o arquivo da sua versão do Minecraft.',
+    search:'Procurar mod...',all:'Todos',download:'Baixar',site:'Ver site',files:n=>n+(n===1?' arquivo':' arquivos'),empty:'Nenhum mod encontrado.',
+    latest:'Destaque',beta:'Beta',modVer:'versão',close:'Fechar',chooseVer:'Escolha a versão do seu Minecraft:',
+    needApi:l=>`Precisa do ${l==='fabric'?'Fabric Loader + Fabric API':l==='forge'?'Forge':'NeoForge'} instalado.`,
+    disclaimer:'Mods feitos por fãs. Não é um produto oficial do Minecraft nem associado à Mojang ou Microsoft.'},
+  en:{navAbout:'About',navProjects:'Projects',online:'making mods',chip:'Minecraft mod creator',hello:'Hi, I\'m<br><span class="gtext">Luisin4343</span>',
+    bio:'<p>I\'m passionate about <strong>Minecraft</strong> and spend my free time making mods for it: from new ores and pickaxes to dream dimensions, psychological horror, PvP training and even a way to play <strong>co-op on the same PC</strong>.</p><p>I build versions for <strong>Fabric, Forge and NeoForge</strong>, from 1.19 up to the newest releases. I also work on servers, Discord bots and websites. Everything here is free. Have fun! 💚</p>',
+    seeProjects:'See projects',stProj:'projects',stFiles:'files to download',stLoaders:'loaders: Fabric, Forge, NeoForge',stVers:'Minecraft versions',
+    projEyebrow:'Projects',projTitle:'My <span class="gtext">mods</span>',projSub:'All free. Pick a project, hit download and grab the file for your Minecraft version.',
+    search:'Search mods...',all:'All',download:'Download',site:'Visit site',files:n=>n+(n===1?' file':' files'),empty:'No mods found.',
+    latest:'Featured',beta:'Beta',modVer:'version',close:'Close',chooseVer:'Pick your Minecraft version:',
+    needApi:l=>`Requires ${l==='fabric'?'Fabric Loader + Fabric API':l==='forge'?'Forge':'NeoForge'}.`,
+    disclaimer:'Fan-made mods. Not an official Minecraft product and not associated with Mojang or Microsoft.'},
+  es:{navAbout:'Sobre mí',navProjects:'Proyectos',online:'creando mods',chip:'Creador de mods de Minecraft',hello:'Hola, soy<br><span class="gtext">Luisin4343</span>',
+    bio:'<p>Me apasiona <strong>Minecraft</strong> y paso mi tiempo libre creando mods: desde minerales y picos nuevos hasta dimensiones de sueño, terror psicológico, entrenamiento PvP y hasta una forma de jugar <strong>co-op en el mismo PC</strong>.</p><p>Hago versiones para <strong>Fabric, Forge y NeoForge</strong>, desde la 1.19 hasta las más nuevas. También trabajo con servidores, bots de Discord y sitios web. Todo aquí es gratis. ¡Diviértete! 💚</p>',
+    seeProjects:'Ver proyectos',stProj:'proyectos',stFiles:'archivos para descargar',stLoaders:'loaders: Fabric, Forge, NeoForge',stVers:'versiones de Minecraft',
+    projEyebrow:'Proyectos',projTitle:'Mis <span class="gtext">mods</span>',projSub:'Todos gratis. Elige un proyecto, pulsa descargar y toma el archivo de tu versión de Minecraft.',
+    search:'Buscar mod...',all:'Todos',download:'Descargar',site:'Ver sitio',files:n=>n+(n===1?' archivo':' archivos'),empty:'No se encontraron mods.',
+    latest:'Destacado',beta:'Beta',modVer:'versión',close:'Cerrar',chooseVer:'Elige tu versión de Minecraft:',
+    needApi:l=>`Requiere ${l==='fabric'?'Fabric Loader + Fabric API':l==='forge'?'Forge':'NeoForge'}.`,
+    disclaimer:'Mods hechos por fans. No es un producto oficial de Minecraft ni está asociado con Mojang o Microsoft.'}
+};
+
+const VILLAGER_SVG = `<svg viewBox="0 0 16 16" width="128" height="128" shape-rendering="crispEdges" style="filter:drop-shadow(0 12px 24px rgba(0,0,0,.6))"><rect x="3" y="1" width="10" height="11" fill="#b98a6a"/><rect x="3" y="1" width="10" height="2" fill="#5a3a22"/><rect x="2" y="5" width="12" height="1" fill="#9a6d50"/><rect x="4" y="6" width="3" height="1" fill="#fff"/><rect x="9" y="6" width="3" height="1" fill="#fff"/><rect x="5" y="6" width="1" height="1" fill="#2f7a3a"/><rect x="10" y="6" width="1" height="1" fill="#2f7a3a"/><rect x="7" y="6" width="2" height="5" fill="#9a6d50"/><rect x="5" y="11" width="6" height="1" fill="#7a4f36"/><rect x="2" y="12" width="12" height="4" fill="#4b8a3c"/><rect x="7" y="12" width="2" height="4" fill="#3a6e2f"/></svg>`;
+const PVP_SVG = `<svg viewBox="0 0 16 16" width="128" height="128" shape-rendering="crispEdges" style="filter:drop-shadow(0 12px 24px rgba(0,0,0,.6))"><g fill="#8ff3ff"><rect x="12" y="1" width="3" height="1"/><rect x="11" y="2" width="3" height="1"/><rect x="10" y="3" width="3" height="1"/><rect x="9" y="4" width="3" height="1"/><rect x="8" y="5" width="3" height="1"/><rect x="7" y="6" width="3" height="1"/><rect x="6" y="7" width="3" height="1"/></g><g fill="#4bd8f0"><rect x="14" y="1" width="1" height="2"/><rect x="13" y="2" width="1" height="2"/><rect x="12" y="3" width="1" height="2"/><rect x="11" y="4" width="1" height="2"/><rect x="10" y="5" width="1" height="2"/><rect x="9" y="6" width="1" height="2"/></g><rect x="3" y="8" width="5" height="1" fill="#6b4a26"/><rect x="5" y="9" width="1" height="3" fill="#6b4a26"/><rect x="4" y="10" width="1" height="2" fill="#4a3018"/><rect x="2" y="12" width="3" height="3" fill="#4a3018"/><rect x="3" y="13" width="1" height="1" fill="#8a6a3a"/><rect x="5" y="8" width="2" height="2" fill="#4bd8f0"/></svg>`;
+const COOP_SVG = `<svg viewBox="0 0 40 40" width="120" height="120" style="filter:drop-shadow(0 0 30px rgba(34,211,238,.5))"><rect x="2" y="2" width="17" height="17" rx="4" fill="#4ade80"/><rect x="21" y="2" width="17" height="17" rx="4" fill="#22d3ee"/><rect x="2" y="21" width="17" height="17" rx="4" fill="#fbbf24"/><rect x="21" y="21" width="17" height="17" rx="4" fill="#f472b6"/></svg>`;
+
+const PROJECTS = [
+  {id:'coop-local',name:'Co-op Local',ver:'1.9.4',featured:true,link:'https://cooplocal.netlify.app',loaders:['fabric'],mcs:['1.21.8','1.21.11','26.2'],
+   art:{svg:COOP_SVG,bg:'radial-gradient(circle at 30% 30%,#123a2a,#0a1a2a 60%,#1a0f2a)'},
+   t:{pt:{tag:'Co-op de sofá no Minecraft Java',d:'Até 4 jogadores no mesmo PC, cada um com um controle (Xbox, PlayStation ou Switch), em tela dividida ou um monitor para cada.',f:['Tela dividida ou vários monitores','Sem conta extra para os amigos','Skins e controles por jogador']},
+      en:{tag:'Couch co-op for Minecraft Java',d:'Up to 4 players on one PC, each with a controller (Xbox, PlayStation or Switch), in split screen or one monitor each.',f:['Split screen or multiple monitors','No extra account for friends','Per-player skins and controls']},
+      es:{tag:'Co-op de sofá en Minecraft Java',d:'Hasta 4 jugadores en el mismo PC, cada uno con un control (Xbox, PlayStation o Switch), en pantalla dividida o un monitor para cada uno.',f:['Pantalla dividida o varios monitores','Sin cuenta extra para tus amigos','Skins y controles por jugador']}}},
+  {id:'entresonho',name:'Entresonho',sub:'Dream Dimensions',art:{img:'img/entresonho.webp'},
+   t:{pt:{tag:'20 dimensões de sonho',d:'Durma e acorde em uma de vinte dimensões oníricas — Jardim Lúcido, Deserto de Vidro, Floresta Invertida, Mar de Nuvens, Biblioteca sem Fim... cada uma com sua própria atmosfera.',f:['20 dimensões diferentes','Mensagens misteriosas ao dormir e acordar']},
+      en:{tag:'20 dream dimensions',d:'Fall asleep and wake up in one of twenty dream dimensions — Lucid Garden, Glass Desert, Inverted Forest, Sea of Clouds, Endless Library... each with its own atmosphere.',f:['20 different dimensions','Mysterious messages when you sleep and wake']},
+      es:{tag:'20 dimensiones de sueño',d:'Duérmete y despierta en una de veinte dimensiones oníricas — Jardín Lúcido, Desierto de Cristal, Bosque Invertido, Mar de Nubes, Biblioteca sin Fin... cada una con su propia atmósfera.',f:['20 dimensiones diferentes','Mensajes misteriosos al dormir y despertar']}}},
+  {id:'novos-minerios',name:'Novos Minérios',sub:'New Ores',art:{img:'img/novosminerios.webp',bg:'#0b0b10'},
+   t:{pt:{tag:'Pironita, Aquarita e Umbrálio',d:'Explore as cavernas em busca de três minérios novos. Cada um tem geração própria, equipamentos e uma ferramenta especial com poder exclusivo.',f:['3 minérios novos','Equipamentos completos','Ferramentas com poderes']},
+      en:{tag:'Pyronite, Aquarite and Umbralium',d:'Explore caves looking for three new ores. Each has its own generation, gear and a special tool with a unique power.',f:['3 new ores','Full gear sets','Tools with powers']},
+      es:{tag:'Pironita, Aquarita y Umbralio',d:'Explora las cuevas en busca de tres minerales nuevos. Cada uno tiene su propia generación, equipo y una herramienta especial con un poder exclusivo.',f:['3 minerales nuevos','Equipos completos','Herramientas con poderes']}}},
+  {id:'someone-is-watching',name:'Someone Is Watching',art:{img:'img/someone.png',pix:true,bg:'linear-gradient(180deg,#0d0f14,#1a0a0e)'},
+   t:{pt:{tag:'Terror psicológico',d:'Uma silhueta entre as árvores, passos atrás de você e coisas mudando no mundo. Fica mais intenso a cada dia que passa.',f:['Fica mais assustador a cada dia','Ideal para jogar no escuro 👀']},
+      en:{tag:'Psychological horror',d:'A silhouette between the trees, footsteps behind you and things changing in the world. It gets more intense every day.',f:['Gets scarier every day','Best played in the dark 👀']},
+      es:{tag:'Terror psicológico',d:'Una silueta entre los árboles, pasos detrás de ti y cosas que cambian en el mundo. Se vuelve más intenso cada día.',f:['Más aterrador cada día','Ideal para jugar a oscuras 👀']}}},
+  {id:'pvp-training',name:'PvP Training',sub:'Immortal Bot',art:{svg:PVP_SVG,bg:'radial-gradient(circle at 50% 40%,#0f3a44,#081218 70%)'},
+   t:{pt:{tag:'Treino de PvP em grupo',d:'Treine PvP com arena, duelos entre jogadores, bots de diamante e totens infinitos.',f:['Arena e duelos','Bots com armadura de diamante','Totens infinitos']},
+      en:{tag:'Group PvP training',d:'Train PvP with an arena, player duels, diamond bots and infinite totems.',f:['Arena and duels','Diamond-armored bots','Infinite totems']},
+      es:{tag:'Entrenamiento PvP en grupo',d:'Entrena PvP con arena, duelos entre jugadores, bots de diamante y tótems infinitos.',f:['Arena y duelos','Bots con armadura de diamante','Tótems infinitos']}}},
+  {id:'bounty-hunter',name:'Bounty Hunter',art:{img:'img/bounty.png',pix:true,bg:'radial-gradient(circle at 50% 40%,#3a2a14,#140e08 70%)'},
+   t:{pt:{tag:'Recompensas por jogadores',d:'Coloque recompensas em diamantes pela cabeça de outros jogadores, com bússolas rastreadoras e cartazes de PROCURADO colecionáveis.',f:['Recompensas em diamantes','Bússola que rastreia o alvo','Cartazes de procurado']},
+      en:{tag:'Player bounties',d:'Put diamond bounties on other players, with tracking compasses and collectible WANTED posters.',f:['Diamond bounties','Compass that tracks the target','Wanted posters']},
+      es:{tag:'Recompensas por jugadores',d:'Pon recompensas en diamantes por otros jugadores, con brújulas rastreadoras y carteles de SE BUSCA coleccionables.',f:['Recompensas en diamantes','Brújula que rastrea al objetivo','Carteles de se busca']}}},
+  {id:'more-pickaxes',name:'More Pickaxes',art:{img:'img/morepickaxes.webp',contain:true,bg:'radial-gradient(circle at 50% 50%,#2a1446,#0b0814 70%)'},
+   t:{pt:{tag:'9 picaretas novas',d:'Picaretas de Ametista, Esmeralda, Obsidiana, Quartzo, Lápis-lazúli, Redstone, Fragmento de Eco, Estelar e até uma Picareta Criativa.',f:['9 picaretas','Novos materiais: Eco e Estelar']},
+      en:{tag:'9 new pickaxes',d:'Amethyst, Emerald, Obsidian, Quartz, Lapis Lazuli, Redstone, Echo Shard, Stellar and even a Creative Pickaxe.',f:['9 pickaxes','New materials: Echo and Stellar']},
+      es:{tag:'9 picos nuevos',d:'Picos de Amatista, Esmeralda, Obsidiana, Cuarzo, Lapislázuli, Redstone, Fragmento de Eco, Estelar y hasta un Pico Creativo.',f:['9 picos','Nuevos materiales: Eco y Estelar']}}},
+  {id:'pode-quebrar',name:'Pode Quebrar?',sub:'Can I Break It?',art:{img:'img/podequebrar.png',pix:true,bg:'radial-gradient(circle at 50% 40%,#1e2a1e,#0a0e0a 70%)'},
+   t:{pt:{tag:'Proteja suas ferramentas',d:'Avisa quando você usa a ferramenta errada, recomenda a certa e ajuda a preservar a durabilidade dos seus itens.',f:['Aviso de ferramenta inadequada','Recomenda a ferramenta certa']},
+      en:{tag:'Protect your tools',d:'Warns you when you\'re using the wrong tool, recommends the right one and helps preserve your items\' durability.',f:['Wrong-tool warning','Recommends the right tool']},
+      es:{tag:'Protege tus herramientas',d:'Te avisa cuando usas la herramienta equivocada, recomienda la correcta y ayuda a preservar la durabilidad de tus objetos.',f:['Aviso de herramienta inadecuada','Recomienda la herramienta correcta']}}},
+  {id:'villagers-news',name:'Villagers News',sub:'Villagers Customized',art:{svg:VILLAGER_SVG,bg:'radial-gradient(circle at 50% 40%,#2a3a1e,#0e140a 70%)'},
+   t:{pt:{tag:'13 aldeões personalizados',d:'Novos aldeões com visual próprio: Herobrine, Médico, Policial, Construtor, Esqueleto, Prisioneiro, Royale e muito mais, cada um com seu ovo de spawn.',f:['13 aldeões diferentes','Ovos de spawn para todos']},
+      en:{tag:'13 custom villagers',d:'New villagers with their own look: Herobrine, Medic, Police, Builder, Skeleton, Prisoner, Royale and more, each with its own spawn egg.',f:['13 different villagers','Spawn eggs for all']},
+      es:{tag:'13 aldeanos personalizados',d:'Nuevos aldeanos con estilo propio: Herobrine, Médico, Policía, Constructor, Esqueleto, Prisionero, Royale y más, cada uno con su huevo de spawn.',f:['13 aldeanos diferentes','Huevos de spawn para todos']}}},
+  {id:'capivaracraft',name:'CapivaraCraft',beta:true,art:{img:'img/capivaracraft.png',pix:true,bg:'radial-gradient(circle at 50% 40%,#1e3a2e,#0a140e 70%)'},
+   t:{pt:{tag:'O mod da capivara',d:'Minério, ferramentas, armadura e o lendário tapete de capivara. Porque todo mundo merece uma capivara no Minecraft.',f:['Minério e equipamentos de capivara','O lendário tapete de capivara']},
+      en:{tag:'The capybara mod',d:'Ore, tools, armor and the legendary capybara carpet. Because everyone deserves a capybara in Minecraft.',f:['Capybara ore and gear','The legendary capybara carpet']},
+      es:{tag:'El mod del carpincho',d:'Mineral, herramientas, armadura y la legendaria alfombra de carpincho. Porque todos merecen un carpincho en Minecraft.',f:['Mineral y equipo de carpincho','La legendaria alfombra de carpincho']}}}
+];
+
+const LOADER_NAME={fabric:'Fabric',forge:'Forge',neoforge:'NeoForge'};
+const cmpVer=(a,b)=>{const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)-(y[i]||0)}return 0};
+PROJECTS.forEach(p=>{
+  p.files=FILES.filter(f=>f.p===p.id);
+  if(p.files.length){p.loaders=[...new Set(p.files.map(f=>f.loader))].sort();p.mcs=[...new Set(p.files.map(f=>f.mc))].sort(cmpVer);p.ver=[...new Set(p.files.map(f=>f.ver))].sort().pop()}
+});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let LANG='pt',filter='all',query='';
+const U=()=>UI[LANG];
+const kb=n=>n>1048576?(n/1048576).toFixed(1)+' MB':Math.round(n/1024)+' KB';
+
+function art(p,cls){
+  const a=p.art;
+  if(a.svg)return `<div class="banner ${cls||''}" style="background:${a.bg}">${a.svg}</div>`;
+  const imgCls=a.pix?'pix':a.contain?'cover-contain':'';
+  return `<div class="banner ${cls||''}" style="background:${a.bg||'#0a0e18'}"><img src="${a.img}" alt="" loading="lazy" class="${imgCls}"></div>`;
+}
+function render(){
+  const u=U(),g=document.getElementById('grid');
+  const list=PROJECTS.filter(p=>(filter==='all'||p.loaders.includes(filter))&&(!query||(p.name+' '+(p.sub||'')+' '+p.t[LANG].tag+' '+p.t[LANG].d).toLowerCase().includes(query)));
+  if(!list.length){g.innerHTML=`<div class="empty">${esc(u.empty)}</div>`;return}
+  g.innerHTML=list.map(p=>{
+    const t=p.t[LANG];const feat=p.featured&&filter==='all'&&!query;
+    const range=p.mcs.length>1?`${p.mcs[0]} → ${p.mcs[p.mcs.length-1]}`:p.mcs[0];
+    return `<article class="card${feat?' featured':''}" data-id="${p.id}">
+      <div style="position:relative;display:contents">${art(p)}</div>
+      ${p.featured?`<span class="badge">★ ${esc(u.latest)}</span>`:p.beta?`<span class="badge beta">${esc(u.beta)}</span>`:''}
+      <div class="body">
+        <h3>${esc(p.name)}<small>${esc(t.tag)}${p.ver?' · v'+esc(p.ver):''}</small></h3>
+        <p>${esc(t.d)}</p>
+        ${t.f?`<ul class="feats">${t.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+        <div class="tags">${p.loaders.map(l=>`<span class="tag ${l}">${LOADER_NAME[l]}</span>`).join('')}<span class="tag mc">MC ${esc(range)}</span></div>
+        <div class="actions">${p.link
+          ?`<a class="btn btn-primary btn-sm" href="${p.link}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg>${esc(u.site)}</a>`
+          :`<button class="btn btn-primary btn-sm" data-dl="${p.id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>${esc(u.download)} · ${esc(u.files(p.files.length))}</button>`}</div>
+      </div></article>`}).join('');
+}
+// a badge precisa ficar por cima do banner
+const fixBadges=()=>document.querySelectorAll('.card .badge').forEach(b=>b.style.zIndex=3);
+
+const modal=document.getElementById('modal'),mbox=document.getElementById('mbox');
+function openModal(id){
+  const p=PROJECTS.find(x=>x.id===id),u=U(),t=p.t[LANG];
+  const icon=p.art.img?`<img src="${p.art.img}" alt="">`:`<div class="mi" style="background:${p.art.bg};display:grid;place-items:center">${p.art.svg.replace(/width="\d+" height="\d+"/,'width="40" height="40"')}</div>`;
+  const groups=['fabric','forge','neoforge'].filter(l=>p.files.some(f=>f.loader===l));
+  mbox.innerHTML=`<div class="mhead">${icon}<div><h3>${esc(p.name)}</h3><small>${esc(t.tag)}</small></div><button class="x" aria-label="${esc(u.close)}">×</button></div>
+    <div class="mbody"><p style="color:var(--muted);font-size:14px">${esc(u.chooseVer)}</p>
+    ${groups.map(l=>`<div class="group"><h4><span class="tag ${l}">${LOADER_NAME[l]}</span></h4>
+      ${p.files.filter(f=>f.loader===l).sort((a,b)=>cmpVer(b.mc,a.mc)).map(f=>`<div class="frow"><span class="mcv">MC ${esc(f.mc)}</span><span class="meta">${esc(f.file)} · ${kb(f.size)}</span><a class="btn btn-primary" href="${DL_BASE}${f.tag}/${encodeURIComponent(f.file)}" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>${esc(u.download)}</a></div>`).join('')}
+      <p class="mnote">${esc(u.needApi(l))}</p></div>`).join('')}
+    </div>`;
+  modal.classList.add('open');document.body.style.overflow='hidden';
+  mbox.querySelector('.x').onclick=closeModal;
+}
+function closeModal(){modal.classList.remove('open');document.body.style.overflow=''}
+modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();if(window.LANG_CHOSEN)picker.classList.remove('open')}});
+document.getElementById('grid').addEventListener('click',e=>{const b=e.target.closest('[data-dl]');if(b)openModal(b.dataset.dl)});
+document.getElementById('grid').addEventListener('pointermove',e=>{const c=e.target.closest('.card');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')});
+document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.f;document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('on',x===b));render();fixBadges()});
+document.getElementById('q').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();render();fixBadges()});
+
+// estatísticas reais
+document.getElementById('stProj').textContent=PROJECTS.length;
+document.getElementById('stFiles').textContent=FILES.length;
+
+// idioma
+const picker=document.getElementById('langpick'),lbtn=document.getElementById('langbtn');
+function setLang(l,save){
+  if(!UI[l])l='pt';LANG=l;
+  const u=UI[l];
+  document.querySelectorAll('[data-t]').forEach(el=>{const v=u[el.dataset.t];if(typeof v!=='string')return;if(el.hasAttribute('data-html'))el.innerHTML=v;else el.textContent=v});
+  document.querySelectorAll('[data-ph]').forEach(el=>el.placeholder=u[el.dataset.ph]);
+  document.documentElement.lang={pt:'pt-BR',en:'en',es:'es'}[l];
+  lbtn.querySelector('b').textContent=l.toUpperCase();
+  picker.querySelectorAll('.lopt').forEach(o=>o.classList.toggle('cur',o.dataset.lang===l));
+  if(save){try{localStorage.setItem('luisin-lang',l)}catch(e){}}
+  render();fixBadges();
+  if(modal.classList.contains('open'))closeModal();
+}
+picker.querySelectorAll('.lopt').forEach(o=>o.onclick=()=>{window.LANG_CHOSEN=true;setLang(o.dataset.lang,true);picker.classList.remove('open')});
+lbtn.onclick=()=>picker.classList.add('open');
+picker.addEventListener('click',e=>{if(e.target===picker&&window.LANG_CHOSEN)picker.classList.remove('open')});
+let saved=null;try{saved=localStorage.getItem('luisin-lang')}catch(e){}
+const guess=(navigator.language||'pt').slice(0,2);
+if(saved){window.LANG_CHOSEN=true;setLang(saved,false)}else{setLang(UI[guess]?guess:'pt',false);picker.classList.add('open')}
+</script>
+</body>
+</html>
